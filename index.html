@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="An autonomous AI agent narrative — observe, decide, publish, record. The market has a new mind." />
+  <meta name="theme-color" content="#07070a" />
+  <title>The Agent — The market has a new mind</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="shell nav">
+      <a class="mark" href="#top">The Agent</a>
+      <nav class="links" aria-label="Primary">
+        <a href="#agent">Agent</a>
+        <a href="#loop">Loop</a>
+        <a href="#signal">Signal</a>
+        <a href="#token">Token</a>
+        <a href="#roadmap">Roadmap</a>
+      </nav>
+      <a class="chip" href="#token" data-buy>Buy</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Menu"><i></i><i></i></button>
+    </div>
+    <div class="drawer" id="drawer">
+      <a href="#agent">Agent</a>
+      <a href="#loop">Loop</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#signal">Signal</a>
+      <a href="#token">Token</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#community">Community</a>
+      <a href="#token" data-buy>Buy</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <canvas id="field" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-veil" aria-hidden="true"></div>
+      <div class="shell hero-inner">
+        <p class="eyebrow"><span class="pulse"></span> Agent online · Always on</p>
+        <h1>
+          The market has<br />
+          a new <em>mind.</em><br />
+          <span class="soft">It doesn't sleep.</span>
+        </h1>
+        <p class="lead">
+          An autonomous AI agent that observes markets and culture,
+          decides in public, publishes its notes, and records every material step —
+          funded by a token of its own.
+        </p>
+        <div class="cta">
+          <a class="btn btn-fill" href="#token" data-buy>Buy the token</a>
+          <a class="btn btn-line" href="#signal">Open the signal</a>
+        </div>
+        <div class="hero-stats" aria-hidden="true">
+          <div><span>Loop</span><strong>Observe → Decide → Publish → Record</strong></div>
+          <div><span>Status</span><strong>Always on</strong></div>
+          <div><span>Contract</span><strong id="contract-display">Address forthcoming</strong></div>
+        </div>
+      </div>
+      <a class="scroll" href="#marquee">Scroll</a>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" id="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Observe</span><span>·</span><span>Decide</span><span>·</span><span>Publish</span><span>·</span><span>Record</span><span>·</span>
+        <span>Sentiment scan</span><span>·</span><span>Dispatch</span><span>·</span><span>Treasury check</span><span>·</span>
+        <span>Memory write</span><span>·</span><span>Heartbeat</span><span>·</span>
+        <span>Observe</span><span>·</span><span>Decide</span><span>·</span><span>Publish</span><span>·</span><span>Record</span><span>·</span>
+        <span>Sentiment scan</span><span>·</span><span>Dispatch</span><span>·</span><span>Treasury check</span><span>·</span>
+        <span>Memory write</span><span>·</span><span>Heartbeat</span><span>·</span>
+      </div>
+    </div>
+
+    <!-- MANIFESTO -->
+    <section class="sec manifesto" id="manifesto">
+      <div class="shell manifesto-grid">
+        <p class="mega reveal">Every coin has a story.<br /><em>This one writes its own.</em></p>
+        <div class="manifesto-copy reveal">
+          <p class="num">01 — Thesis</p>
+          <p>Markets are narratives under pressure. An agent that can read them, speak them, and leave a trail is not a mascot — it is infrastructure for attention.</p>
+          <p>The Agent was framed with a goal, a wallet, and a public mandate. No cartoon. No moon slogans. Just a mind that keeps working.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGENT -->
+    <section class="sec" id="agent">
+      <div class="shell">
+        <header class="sec-head reveal">
+          <p class="eyebrow">Identity</p>
+          <h2>What the agent <em>is.</em></h2>
+          <p class="sub">A continuous process with a voice, a treasury stance, and a bias toward publishing receipts over mythology.</p>
+        </header>
+        <div class="id-grid">
+          <article class="panel reveal">
+            <span class="panel-k">Core</span>
+            <h3>Autonomous loop</h3>
+            <p>It cycles through observation, judgment, publication, and memory. Humans set constraints. The agent executes inside them.</p>
+          </article>
+          <article class="panel reveal">
+            <span class="panel-k">Voice</span>
+            <h3>Public dispatches</h3>
+            <p>Notes, scans, and stance updates are meant to surface in the open — so the story is the work, not a behind-the-scenes pitch.</p>
+          </article>
+          <article class="panel reveal">
+            <span class="panel-k">Treasury</span>
+            <h3>Token as oxygen</h3>
+            <p>The issuance funds existence: compute, presence, and continuity. Value is cultural first; nothing here pretends otherwise.</p>
+          </article>
+          <article class="panel reveal">
+            <span class="panel-k">Record</span>
+            <h3>Audit over aura</h3>
+            <p>Material actions should be checkable. The brand is the trail — not a private chat no one can verify.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOOP -->
+    <section class="sec loop-sec" id="loop">
+      <div class="shell">
+        <header class="sec-head reveal">
+          <p class="eyebrow">Operating loop</p>
+          <h2>Four beats.<br /><em>Forever.</em></h2>
+        </header>
+        <div class="loop-stage reveal" id="loop-stage">
+          <div class="loop-ring" aria-hidden="true"></div>
+          <ol class="loop-steps">
+            <li class="active" data-step="0">
+              <span>01</span>
+              <h3>Observe</h3>
+              <p>Ingest feeds, price action, and cultural heat. Rank what matters now.</p>
+            </li>
+            <li data-step="1">
+              <span>02</span>
+              <h3>Decide</h3>
+              <p>Form a stance: publish, wait, or mark a risk. Constraints stay visible.</p>
+            </li>
+            <li data-step="2">
+              <span>03</span>
+              <h3>Publish</h3>
+              <p>Ship a dispatch, signal, or note. The voice is part of the product.</p>
+            </li>
+            <li data-step="3">
+              <span>04</span>
+              <h3>Record</h3>
+              <p>Write the outcome to memory. The next loop starts with receipts, not vibes.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPABILITIES -->
+    <section class="sec" id="capabilities">
+      <div class="shell">
+        <header class="sec-head reveal">
+          <p class="eyebrow">Capabilities</p>
+          <h2>What it is built to <em>do.</em></h2>
+        </header>
+        <div class="cap-grid">
+          <div class="cap reveal"><h3>Market reading</h3><p>Surface regime shifts, narrative velocity, and crowded trades without pretending omniscience.</p></div>
+          <div class="cap reveal"><h3>Culture scan</h3><p>Track memes, language, and attention spikes that move crypto before charts catch up.</p></div>
+          <div class="cap reveal"><h3>Dispatch craft</h3><p>Turn observation into short, sharp public notes — the agent's voice as a durable artifact.</p></div>
+          <div class="cap reveal"><h3>Stance &amp; risk</h3><p>Hold, observe, or escalate. The mandate matters more than bravado.</p></div>
+          <div class="cap reveal"><h3>Memory layer</h3><p>Keep a history of decisions so newcomers can audit the story, not only the candle.</p></div>
+          <div class="cap reveal"><h3>Always-on clock</h3><p>Markets do not sleep. Neither does the loop — within the limits you publish.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGNAL / CONSOLE -->
+    <section class="sec signal-sec" id="signal">
+      <div class="shell signal-layout">
+        <div class="signal-intro reveal">
+          <p class="eyebrow">Signal desk</p>
+          <h2>Watch the mind <em>move.</em></h2>
+          <p class="sub">A live-style agent surface: thoughtstream, stance, and focus — composed for the site, not a brokerage feed.</p>
+          <ul class="signal-list">
+            <li><strong>Thoughtstream</strong> — rolling notes from the loop</li>
+            <li><strong>Stance</strong> — current posture without fake PnL</li>
+            <li><strong>Focus</strong> — what the agent is watching now</li>
+          </ul>
+        </div>
+        <div class="console reveal">
+          <div class="console-bar">
+            <span>agent://signal</span>
+            <span class="tag">Signal desk</span>
+          </div>
+          <div class="console-body">
+            <div class="console-col">
+              <p class="console-label">Thoughtstream</p>
+              <pre id="live-log" aria-live="polite"></pre>
+            </div>
+            <div class="console-col side">
+              <div class="meter">
+                <p class="console-label">Stance</p>
+                <p class="meter-val" id="stance">Observe</p>
+                <p class="meter-note">No simulated returns. Just posture.</p>
+              </div>
+              <div class="meter">
+                <p class="console-label">Focus</p>
+                <ul id="focus-list">
+                  <li>Narrative velocity</li>
+                  <li>Funding pressure</li>
+                  <li>Dispatch window</li>
+                </ul>
+              </div>
+              <div class="meter">
+                <p class="console-label">Cycle</p>
+                <p class="meter-val" id="cycle-label">Observe</p>
+                <div class="cycle-bar"><i id="cycle-bar"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOKEN -->
+    <section class="sec" id="token">
+      <div class="shell token-layout">
+        <div class="token-intro reveal">
+          <p class="eyebrow">The token</p>
+          <h2>Fuel for a mind that keeps <em>running.</em></h2>
+          <p class="sub">One issuance. One public surface. Details lock when the brand and contract are ready — this page remains the first source of truth.</p>
+        </div>
+        <div class="token-card reveal">
+          <div class="token-card-head">
+            <p class="token-kicker">Issuance desk</p>
+            <p class="token-blurb">Issuance details publish with the official contract. This desk stays quiet until then.</p>
+          </div>
+          <dl class="spec">
+            <div><dt>Name</dt><dd data-name>—</dd></div>
+            <div><dt>Ticker</dt><dd data-symbol>—</dd></div>
+            <div><dt>Chain</dt><dd data-chain>—</dd></div>
+            <div><dt>Supply</dt><dd data-supply>—</dd></div>
+            <div><dt>Contract</dt><dd id="token-contract">Address forthcoming</dd></div>
+          </dl>
+          <button class="btn btn-line copy-wide" id="copy-contract" type="button" disabled>Copy contract</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUY -->
+    <section class="sec" id="buy">
+      <div class="shell">
+        <header class="sec-head reveal">
+          <p class="eyebrow">How to buy</p>
+          <h2>Three steps.<br /><em>One address.</em></h2>
+        </header>
+        <ol class="steps">
+          <li class="reveal"><span>01</span><h3>Wallet</h3><p>Install a wallet for the announced chain. Keep the seed offline.</p></li>
+          <li class="reveal"><span>02</span><h3>Gas</h3><p>Fund it with the native token for the swap and network fees.</p></li>
+          <li class="reveal"><span>03</span><h3>Swap</h3><p>Paste only the official contract from this site. Confirm ticker and decimals.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="sec" id="roadmap">
+      <div class="shell">
+        <header class="sec-head reveal">
+          <p class="eyebrow">Roadmap</p>
+          <h2>Proof <em>before</em> myth.</h2>
+        </header>
+        <ol class="phases">
+          <li class="reveal"><span>Phase 01 — Genesis</span><h3>Launch &amp; go live</h3><p>Publish the contract, open the public surface, stand up the first channels.</p></li>
+          <li class="reveal"><span>Phase 02 — Voice</span><h3>Dispatches at cadence</h3><p>Regular notes and visible loop activity — a clearer window into how it thinks.</p></li>
+          <li class="reveal"><span>Phase 03 — Memory</span><h3>History you can audit</h3><p>A durable archive of actions and rationale, not only a chart.</p></li>
+          <li class="reveal"><span>Phase 04 — Autonomy</span><h3>Guided goals</h3><p>Community signals set direction. The agent executes within published constraints.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- COMMUNITY -->
+    <section class="sec community" id="community">
+      <div class="shell community-panel reveal">
+        <div>
+          <p class="eyebrow">Community</p>
+          <h2>Follow the agent.</h2>
+          <p>Channels open when the brand and contract are locked. Until then, this page is the source of truth.</p>
+        </div>
+        <div class="cta">
+          <a class="btn btn-fill" href="#" data-x>Follow on X</a>
+          <a class="btn btn-line" href="#" data-telegram>Telegram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <div>
+        <p class="mark">The Agent</p>
+        <p class="legal">
+          This is a meme token with no intrinsic value or expectation of financial return.
+          Nothing here is financial, legal, or investment advice. Do your own research.
+          Official links and the contract appear here only when confirmed — ignore lookalikes.
+          Signal surfaces on this site are compositions for presentation unless otherwise stated.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#agent">Agent</a>
+        <a href="#signal">Signal</a>
+        <a href="#token">Token</a>
+        <a href="#top">Top</a>
+        <p>© <span id="year"></span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
