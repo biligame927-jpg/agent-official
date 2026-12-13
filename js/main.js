@@ -18,11 +18,11 @@
   document.querySelectorAll("[data-supply]").forEach((el) => (el.textContent = or(cfg.supply, "Forthcoming")));
   document.querySelectorAll("[data-buy]").forEach((el) => { if (cfg.buyUrl) el.setAttribute("href", cfg.buyUrl); });
   document.querySelectorAll("[data-x]").forEach((el) => el.setAttribute("href", cfg.xUrl || "#"));
-  document.querySelectorAll("[data-telegram]").forEach((el) => el.setAttribute("href", cfg.telegramUrl || "#"));
+  document.querySelectorAll("[data-discord]").forEach((el) => el.setAttribute("href", cfg.discordUrl || "#"));
   const real = (u) => u && u !== "#";
-  if (!real(cfg.xUrl) && !real(cfg.telegramUrl)) {
+  if (!real(cfg.xUrl) && !real(cfg.discordUrl)) {
     const box = document.getElementById("community-cta");
-    if (box) box.innerHTML = '<span class="soon">X and Telegram open at launch</span>';
+    if (box) box.innerHTML = '<span class="soon">X and Discord open at launch</span>';
   }
 
   const contractDisplay = document.getElementById("contract-display");

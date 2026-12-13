@@ -10,6 +10,6 @@ window.SITE = {
   contract: "",
   buyUrl: "#token",
   xUrl: "#",
-  telegramUrl: "#",
+  discordUrl: "#",
   docsUrl: "#",
 };
