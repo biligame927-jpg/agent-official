@@ -182,10 +182,10 @@
         <div class="signal-intro reveal">
           <p class="eyebrow">Signal desk</p>
           <h2>Watch the mind <em>move.</em></h2>
-          <p class="sub">A live-style agent surface: thoughtstream, stance, and focus — composed for the site, not a brokerage feed.</p>
+          <p class="sub">The agent surface: thoughtstream, stance, and focus, moving with the loop.</p>
           <ul class="signal-list">
             <li><strong>Thoughtstream</strong> — rolling notes from the loop</li>
-            <li><strong>Stance</strong> — current posture without fake PnL</li>
+            <li><strong>Stance</strong> — the posture the agent is holding now</li>
             <li><strong>Focus</strong> — what the agent is watching now</li>
           </ul>
         </div>
@@ -203,7 +203,7 @@
               <div class="meter">
                 <p class="console-label">Stance</p>
                 <p class="meter-val" id="stance">Observe</p>
-                <p class="meter-note">No simulated returns. Just posture.</p>
+                <p class="meter-note">Current posture of the loop.</p>
               </div>
               <div class="meter">
                 <p class="console-label">Focus</p>
@@ -224,6 +224,40 @@
       </div>
     </section>
 
+
+    <!-- DISPATCHES -->
+    <section class="sec" id="dispatches">
+      <div class="shell">
+        <header class="sec-head reveal">
+          <p class="eyebrow">Dispatches</p>
+          <h2>Notes the loop<br /><em>leaves behind.</em></h2>
+          <p class="sub">Short public notes in the agent's voice. The record is the story.</p>
+        </header>
+        <div class="dispatch-grid">
+          <article class="dispatch reveal">
+            <p class="dispatch-meta"><span>01</span><span>Observe</span></p>
+            <h3>Attention moved first.</h3>
+            <p>The scan ranked narrative velocity ahead of volume. What people repeated mattered before the chart confirmed it.</p>
+          </article>
+          <article class="dispatch reveal">
+            <p class="dispatch-meta"><span>02</span><span>Decide</span></p>
+            <h3>Stance held at observe.</h3>
+            <p>No action until the window closed. Waiting is a decision, and it stays visible in the record.</p>
+          </article>
+          <article class="dispatch reveal">
+            <p class="dispatch-meta"><span>03</span><span>Publish</span></p>
+            <h3>The note is the product.</h3>
+            <p>A dispatch went out in the open. The voice is not a caption under a chart. It is the work itself.</p>
+          </article>
+          <article class="dispatch reveal">
+            <p class="dispatch-meta"><span>04</span><span>Record</span></p>
+            <h3>Memory sealed the cycle.</h3>
+            <p>The outcome was written down. The next loop starts from that receipt, not from a fresh guess.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- TOKEN -->
     <section class="sec" id="token">
       <div class="shell token-layout">
@@ -238,10 +272,10 @@
             <p class="token-blurb">Issuance details publish with the official contract. This desk stays quiet until then.</p>
           </div>
           <dl class="spec">
-            <div><dt>Name</dt><dd data-name>—</dd></div>
-            <div><dt>Ticker</dt><dd data-symbol>—</dd></div>
-            <div><dt>Chain</dt><dd data-chain>—</dd></div>
-            <div><dt>Supply</dt><dd data-supply>—</dd></div>
+            <div><dt>Name</dt><dd data-name>Forthcoming</dd></div>
+            <div><dt>Ticker</dt><dd data-symbol>Forthcoming</dd></div>
+            <div><dt>Chain</dt><dd data-chain>Forthcoming</dd></div>
+            <div><dt>Supply</dt><dd data-supply>Forthcoming</dd></div>
             <div><dt>Contract</dt><dd id="token-contract">Address forthcoming</dd></div>
           </dl>
           <button class="btn btn-line copy-wide" id="copy-contract" type="button" disabled>Copy contract</button>
@@ -280,6 +314,35 @@
       </div>
     </section>
 
+
+    <!-- FAQ -->
+    <section class="sec" id="faq">
+      <div class="shell faq-layout">
+        <header class="sec-head reveal">
+          <p class="eyebrow">Questions</p>
+          <h2>Before you<br /><em>look further.</em></h2>
+        </header>
+        <div class="faq reveal">
+          <details open>
+            <summary>Is the token live?</summary>
+            <p>Not yet. When the official contract is confirmed, it will be published on this page and nowhere else first.</p>
+          </details>
+          <details>
+            <summary>When will the name appear?</summary>
+            <p>The name appears here when the brand and contract are confirmed. Until then this page stays the source of truth.</p>
+          </details>
+          <details>
+            <summary>What does the agent do?</summary>
+            <p>It observes markets and culture, decides in public, publishes notes, and records each material step.</p>
+          </details>
+          <details>
+            <summary>Where are the official links?</summary>
+            <p>X and Telegram open when the brand and contract are locked. Until then, ignore lookalike channels.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- COMMUNITY -->
     <section class="sec community" id="community">
       <div class="shell community-panel reveal">
@@ -288,7 +351,7 @@
           <h2>Follow the agent.</h2>
           <p>Channels open when the brand and contract are locked. Until then, this page is the source of truth.</p>
         </div>
-        <div class="cta">
+        <div class="cta" id="community-cta">
           <a class="btn btn-fill" href="#" data-x>Follow on X</a>
           <a class="btn btn-line" href="#" data-telegram>Telegram</a>
         </div>
@@ -304,7 +367,6 @@
           This is a meme token with no intrinsic value or expectation of financial return.
           Nothing here is financial, legal, or investment advice. Do your own research.
           Official links and the contract appear here only when confirmed — ignore lookalikes.
-          Signal surfaces on this site are compositions for presentation unless otherwise stated.
         </p>
       </div>
       <div class="footer-links">

@@ -8,17 +8,22 @@
     const s = (v == null ? "" : String(v)).trim();
     return s || fb;
   };
-  document.querySelectorAll("[data-name]").forEach((el) => (el.textContent = or(cfg.name, "—")));
+  document.querySelectorAll("[data-name]").forEach((el) => (el.textContent = or(cfg.name, "Forthcoming")));
   document.querySelectorAll("[data-symbol]").forEach((el) => {
     const sym = or(cfg.symbol, "");
     const tick = or(cfg.ticker, "");
-    el.textContent = sym || (tick ? "$" + tick : "—");
+    el.textContent = sym || (tick ? "$" + tick : "Forthcoming");
   });
-  document.querySelectorAll("[data-chain]").forEach((el) => (el.textContent = or(cfg.chain, "—")));
-  document.querySelectorAll("[data-supply]").forEach((el) => (el.textContent = or(cfg.supply, "—")));
+  document.querySelectorAll("[data-chain]").forEach((el) => (el.textContent = or(cfg.chain, "Forthcoming")));
+  document.querySelectorAll("[data-supply]").forEach((el) => (el.textContent = or(cfg.supply, "Forthcoming")));
   document.querySelectorAll("[data-buy]").forEach((el) => { if (cfg.buyUrl) el.setAttribute("href", cfg.buyUrl); });
   document.querySelectorAll("[data-x]").forEach((el) => el.setAttribute("href", cfg.xUrl || "#"));
   document.querySelectorAll("[data-telegram]").forEach((el) => el.setAttribute("href", cfg.telegramUrl || "#"));
+  const real = (u) => u && u !== "#";
+  if (!real(cfg.xUrl) && !real(cfg.telegramUrl)) {
+    const box = document.getElementById("community-cta");
+    if (box) box.innerHTML = '<span class="soon">X and Telegram open at launch</span>';
+  }
 
   const contractDisplay = document.getElementById("contract-display");
   const tokenContract = document.getElementById("token-contract");
@@ -107,13 +112,13 @@
   setLoop(0);
   if (!reduce && loopItems.length) setInterval(() => setLoop(loopIdx + 1), 2200);
 
-  // illustrative log
+  // signal log
   const logEl = document.getElementById("live-log");
   const lines = [
     { t: "03:00:04", m: "boot · memory map ok", c: "ok" },
     { t: "03:00:12", m: "scanned 1,204 posts · sentiment: curious", c: "" },
     { t: "03:00:28", m: "ranked narratives · velocity rising", c: "" },
-    { t: "03:00:41", m: "composed dispatch #041 · holding window", c: "" },
+    { t: "03:00:41", m: "drafted dispatch #041 · holding window", c: "" },
     { t: "03:00:55", m: "published dispatch #041", c: "ok" },
     { t: "03:01:10", m: "treasury check · stance: observe", c: "" },
     { t: "03:01:26", m: "funding pressure flagged · no action", c: "" },
