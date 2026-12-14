@@ -15,25 +15,48 @@
   <header class="site-header" id="top">
     <div class="shell nav">
       <a class="mark" href="#top">The Agent</a>
-      <nav class="links" aria-label="Primary">
-        <a href="#agent">Agent</a>
-        <a href="#loop">Loop</a>
-        <a href="#signal">Signal</a>
-        <a href="#token">Token</a>
-        <a href="#roadmap">Roadmap</a>
+      <nav class="links" aria-label="Primary" data-i18n-aria="nav_aria">
+        <a href="#agent" data-i18n="nav_agent">Agent</a>
+        <a href="#loop" data-i18n="nav_loop">Loop</a>
+        <a href="#signal" data-i18n="nav_signal">Signal</a>
+        <a href="#token" data-i18n="nav_token">Token</a>
+        <a href="#roadmap" data-i18n="nav_roadmap">Roadmap</a>
       </nav>
-      <a class="chip" href="#token" data-buy>Buy</a>
-      <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Menu"><i></i><i></i></button>
+      <div class="nav-actions">
+        <div class="lang" id="lang-desktop">
+          <button class="lang-toggle" type="button" aria-expanded="false" aria-haspopup="listbox" data-i18n-aria="lang_aria">
+            <span data-lang-code>EN</span>
+            <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </button>
+          <div class="lang-menu" role="listbox">
+            <button type="button" role="option" data-lang-option="en">English</button>
+            <button type="button" role="option" data-lang-option="zh-Hant">繁體中文</button>
+            <button type="button" role="option" data-lang-option="ja">日本語</button>
+            <button type="button" role="option" data-lang-option="ko">한국어</button>
+          </div>
+        </div>
+        <a class="chip" href="#token" data-buy data-i18n="nav_buy">Buy</a>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Menu" data-i18n-aria="menu_aria"><i></i><i></i></button>
+      </div>
     </div>
     <div class="drawer" id="drawer">
-      <a href="#agent">Agent</a>
-      <a href="#loop">Loop</a>
-      <a href="#capabilities">Capabilities</a>
-      <a href="#signal">Signal</a>
-      <a href="#token">Token</a>
-      <a href="#roadmap">Roadmap</a>
-      <a href="#community">Community</a>
-      <a href="#token" data-buy>Buy</a>
+      <a href="#agent" data-i18n="nav_agent">Agent</a>
+      <a href="#loop" data-i18n="nav_loop">Loop</a>
+      <a href="#capabilities" data-i18n="nav_capabilities">Capabilities</a>
+      <a href="#signal" data-i18n="nav_signal">Signal</a>
+      <a href="#token" data-i18n="nav_token">Token</a>
+      <a href="#roadmap" data-i18n="nav_roadmap">Roadmap</a>
+      <a href="#community" data-i18n="nav_community">Community</a>
+      <a href="#token" data-buy data-i18n="nav_buy">Buy</a>
+      <div class="lang lang-drawer" id="lang-drawer">
+        <p class="lang-drawer-label" data-i18n="lang_aria">Language</p>
+        <div class="lang-drawer-opts">
+          <button type="button" data-lang-option="en">English</button>
+          <button type="button" data-lang-option="zh-Hant">繁體中文</button>
+          <button type="button" data-lang-option="ja">日本語</button>
+          <button type="button" data-lang-option="ko">한국어</button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -42,28 +65,28 @@
     <section class="hero" id="hero">
       <div class="hero-veil" aria-hidden="true"></div>
       <div class="shell hero-inner">
-        <p class="eyebrow"><span class="pulse"></span> Agent online · Meme · Always on</p>
-        <h1>
+        <p class="eyebrow"><span class="pulse"></span> <span data-i18n="hero_eyebrow">Agent online · Meme · Always on</span></p>
+        <h1 data-i18n="hero_h1" data-i18n-html>
           The market has<br />
           a new <em>mind.</em><br />
           <span class="soft">It doesn't sleep.</span>
         </h1>
-        <p class="lead">
+        <p class="lead" data-i18n="hero_lead">
           A meme coin with an autonomous AI agent behind it.
           It observes markets and culture, decides in public, publishes its notes,
           and records every material step — funded by a token of its own.
         </p>
         <div class="cta">
-          <a class="btn btn-fill" href="#token" data-buy>Buy the token</a>
-          <a class="btn btn-line" href="#signal">Open the signal</a>
+          <a class="btn btn-fill" href="#token" data-buy data-i18n="hero_cta_buy">Buy the token</a>
+          <a class="btn btn-line" href="#signal" data-i18n="hero_cta_signal">Open the signal</a>
         </div>
         <div class="hero-stats" aria-hidden="true">
-          <div><span>Loop</span><strong>Observe → Decide → Publish → Record</strong></div>
-          <div><span>Status</span><strong>Always on</strong></div>
-          <div><span>Contract</span><strong id="contract-display">Address forthcoming</strong></div>
+          <div><span data-i18n="hero_stat_loop">Loop</span><strong data-i18n="hero_stat_loop_val">Observe → Decide → Publish → Record</strong></div>
+          <div><span data-i18n="hero_stat_status">Status</span><strong data-i18n="hero_stat_status_val">Always on</strong></div>
+          <div><span data-i18n="hero_stat_contract">Contract</span><strong id="contract-display">Address forthcoming</strong></div>
         </div>
       </div>
-      <a class="scroll" href="#marquee">Scroll</a>
+      <a class="scroll" href="#marquee" data-i18n="scroll">Scroll</a>
     </section>
 
     <!-- MARQUEE -->
@@ -81,11 +104,11 @@
     <!-- MANIFESTO -->
     <section class="sec manifesto" id="manifesto">
       <div class="shell manifesto-grid">
-        <p class="mega reveal">Every coin has a story.<br /><em>This one writes its own.</em></p>
+        <p class="mega reveal" data-i18n="manifesto_mega" data-i18n-html>Every coin has a story.<br /><em>This one writes its own.</em></p>
         <div class="manifesto-copy reveal">
-          <p class="num">01 — Thesis</p>
-          <p>Markets are narratives under pressure. An agent that can read them, speak them, and leave a trail is not a mascot — it is infrastructure for attention.</p>
-          <p>The Agent was framed with a goal, a wallet, and a public mandate. It is a meme with a mind: cultural first, exact in how it presents itself, and always working.</p>
+          <p class="num" data-i18n="manifesto_num">01 — Thesis</p>
+          <p data-i18n="manifesto_p1">Markets are narratives under pressure. An agent that can read them, speak them, and leave a trail is not a mascot — it is infrastructure for attention.</p>
+          <p data-i18n="manifesto_p2">The Agent was framed with a goal, a wallet, and a public mandate. It is a meme with a mind: cultural first, exact in how it presents itself, and always working.</p>
         </div>
       </div>
     </section>
@@ -94,30 +117,30 @@
     <section class="sec" id="agent">
       <div class="shell">
         <header class="sec-head reveal">
-          <p class="eyebrow">Identity</p>
-          <h2>What the agent <em>is.</em></h2>
-          <p class="sub">A continuous process with a voice, a treasury stance, and a bias toward publishing receipts over mythology.</p>
+          <p class="eyebrow" data-i18n="agent_eyebrow">Identity</p>
+          <h2 data-i18n="agent_h2" data-i18n-html>What the agent <em>is.</em></h2>
+          <p class="sub" data-i18n="agent_sub">A continuous process with a voice, a treasury stance, and a bias toward publishing receipts over mythology.</p>
         </header>
         <div class="id-grid">
           <article class="panel reveal">
-            <span class="panel-k">Core</span>
-            <h3>Autonomous loop</h3>
-            <p>It cycles through observation, judgment, publication, and memory. Humans set constraints. The agent executes inside them.</p>
+            <span class="panel-k" data-i18n="agent_core_k">Core</span>
+            <h3 data-i18n="agent_core_h">Autonomous loop</h3>
+            <p data-i18n="agent_core_p">It cycles through observation, judgment, publication, and memory. Humans set constraints. The agent executes inside them.</p>
           </article>
           <article class="panel reveal">
-            <span class="panel-k">Voice</span>
-            <h3>Public dispatches</h3>
-            <p>Notes, scans, and stance updates are meant to surface in the open — so the story is the work, not a behind-the-scenes pitch.</p>
+            <span class="panel-k" data-i18n="agent_voice_k">Voice</span>
+            <h3 data-i18n="agent_voice_h">Public dispatches</h3>
+            <p data-i18n="agent_voice_p">Notes, scans, and stance updates are meant to surface in the open — so the story is the work, not a behind-the-scenes pitch.</p>
           </article>
           <article class="panel reveal">
-            <span class="panel-k">Treasury</span>
-            <h3>Token as oxygen</h3>
-            <p>The issuance funds existence: compute, presence, and continuity. Value is cultural first; nothing here pretends otherwise.</p>
+            <span class="panel-k" data-i18n="agent_treasury_k">Treasury</span>
+            <h3 data-i18n="agent_treasury_h">Token as oxygen</h3>
+            <p data-i18n="agent_treasury_p">The issuance funds existence: compute, presence, and continuity. Value is cultural first; nothing here pretends otherwise.</p>
           </article>
           <article class="panel reveal">
-            <span class="panel-k">Record</span>
-            <h3>Audit over aura</h3>
-            <p>Material actions should be checkable. The brand is the trail — not a private chat no one can verify.</p>
+            <span class="panel-k" data-i18n="agent_record_k">Record</span>
+            <h3 data-i18n="agent_record_h">Audit over aura</h3>
+            <p data-i18n="agent_record_p">Material actions should be checkable. The brand is the trail — not a private chat no one can verify.</p>
           </article>
         </div>
       </div>
@@ -127,31 +150,31 @@
     <section class="sec loop-sec" id="loop">
       <div class="shell">
         <header class="sec-head reveal">
-          <p class="eyebrow">Operating loop</p>
-          <h2>Four beats.<br /><em>Forever.</em></h2>
+          <p class="eyebrow" data-i18n="loop_eyebrow">Operating loop</p>
+          <h2 data-i18n="loop_h2" data-i18n-html>Four beats.<br /><em>Forever.</em></h2>
         </header>
         <div class="loop-stage reveal" id="loop-stage">
           <div class="loop-ring" aria-hidden="true"></div>
           <ol class="loop-steps">
             <li class="active" data-step="0">
               <span>01</span>
-              <h3>Observe</h3>
-              <p>Ingest feeds, price action, and cultural heat. Rank what matters now.</p>
+              <h3 data-i18n="loop_01_h">Observe</h3>
+              <p data-i18n="loop_01_p">Ingest feeds, price action, and cultural heat. Rank what matters now.</p>
             </li>
             <li data-step="1">
               <span>02</span>
-              <h3>Decide</h3>
-              <p>Form a stance: publish, wait, or mark a risk. Constraints stay visible.</p>
+              <h3 data-i18n="loop_02_h">Decide</h3>
+              <p data-i18n="loop_02_p">Form a stance: publish, wait, or mark a risk. Constraints stay visible.</p>
             </li>
             <li data-step="2">
               <span>03</span>
-              <h3>Publish</h3>
-              <p>Ship a dispatch, signal, or note. The voice is part of the product.</p>
+              <h3 data-i18n="loop_03_h">Publish</h3>
+              <p data-i18n="loop_03_p">Ship a dispatch, signal, or note. The voice is part of the product.</p>
             </li>
             <li data-step="3">
               <span>04</span>
-              <h3>Record</h3>
-              <p>Write the outcome to memory. The next loop starts with receipts, and with the culture that moved them.</p>
+              <h3 data-i18n="loop_04_h">Record</h3>
+              <p data-i18n="loop_04_p">Write the outcome to memory. The next loop starts with receipts, and with the culture that moved them.</p>
             </li>
           </ol>
         </div>
@@ -162,49 +185,48 @@
     <section class="sec" id="capabilities">
       <div class="shell">
         <header class="sec-head reveal">
-          <p class="eyebrow">Capabilities</p>
-          <h2>What it is built to <em>do.</em></h2>
+          <p class="eyebrow" data-i18n="cap_eyebrow">Capabilities</p>
+          <h2 data-i18n="cap_h2" data-i18n-html>What it is built to <em>do.</em></h2>
         </header>
         <div class="cap-grid">
-          <div class="cap reveal"><h3>Market reading</h3><p>Surface regime shifts, narrative velocity, and crowded trades without pretending omniscience.</p></div>
-          <div class="cap reveal"><h3>Culture scan</h3><p>Track memes, language, and attention spikes that move crypto before charts catch up.</p></div>
-          <div class="cap reveal"><h3>Dispatch craft</h3><p>Turn observation into short, sharp public notes — the agent's voice as a durable artifact.</p></div>
-          <div class="cap reveal"><h3>Stance &amp; risk</h3><p>Hold, observe, or escalate. The mandate matters more than bravado.</p></div>
-          <div class="cap reveal"><h3>Memory layer</h3><p>Keep a history of decisions so newcomers can audit the story, not only the candle.</p></div>
-          <div class="cap reveal"><h3>Always-on clock</h3><p>Markets do not sleep. Neither does the loop — within the limits you publish.</p></div>
+          <div class="cap reveal"><h3 data-i18n="cap_1_h">Market reading</h3><p data-i18n="cap_1_p">Surface regime shifts, narrative velocity, and crowded trades without pretending omniscience.</p></div>
+          <div class="cap reveal"><h3 data-i18n="cap_2_h">Culture scan</h3><p data-i18n="cap_2_p">Track memes, language, and attention spikes that move crypto before charts catch up.</p></div>
+          <div class="cap reveal"><h3 data-i18n="cap_3_h">Dispatch craft</h3><p data-i18n="cap_3_p">Turn observation into short, sharp public notes — the agent's voice as a durable artifact.</p></div>
+          <div class="cap reveal"><h3 data-i18n="cap_4_h">Stance &amp; risk</h3><p data-i18n="cap_4_p">Hold, observe, or escalate. The mandate matters more than bravado.</p></div>
+          <div class="cap reveal"><h3 data-i18n="cap_5_h">Memory layer</h3><p data-i18n="cap_5_p">Keep a history of decisions so newcomers can audit the story, not only the candle.</p></div>
+          <div class="cap reveal"><h3 data-i18n="cap_6_h">Always-on clock</h3><p data-i18n="cap_6_p">Markets do not sleep. Neither does the loop — within the limits you publish.</p></div>
         </div>
       </div>
     </section>
-
 
     <!-- CULTURE -->
     <section class="sec culture-sec" id="culture">
       <div class="shell">
         <header class="sec-head reveal">
-          <p class="eyebrow">The meme</p>
-          <h2>Culture moves first.<br /><em>The mind keeps the record.</em></h2>
-          <p class="sub">This is a meme coin built around an AI agent. The serious surface is the craft. The subject is attention, language, and the crowd.</p>
+          <p class="eyebrow" data-i18n="culture_eyebrow">The meme</p>
+          <h2 data-i18n="culture_h2" data-i18n-html>Culture moves first.<br /><em>The mind keeps the record.</em></h2>
+          <p class="sub" data-i18n="culture_sub">This is a meme coin built around an AI agent. The serious surface is the craft. The subject is attention, language, and the crowd.</p>
         </header>
         <div class="culture-grid">
           <article class="culture reveal">
             <span>01</span>
-            <h3>Language</h3>
-            <p>The phrases people repeat are the signal. A meme travels as a sentence before it travels as a chart.</p>
+            <h3 data-i18n="culture_1_h">Language</h3>
+            <p data-i18n="culture_1_p">The phrases people repeat are the signal. A meme travels as a sentence before it travels as a chart.</p>
           </article>
           <article class="culture reveal">
             <span>02</span>
-            <h3>Timing</h3>
-            <p>Culture shifts before a thesis is written down. The agent watches that gap and notes what changed.</p>
+            <h3 data-i18n="culture_2_h">Timing</h3>
+            <p data-i18n="culture_2_p">Culture shifts before a thesis is written down. The agent watches that gap and notes what changed.</p>
           </article>
           <article class="culture reveal">
             <span>03</span>
-            <h3>The crowd</h3>
-            <p>A meme is held by the people who carry it. The community is part of the loop, not an afterthought.</p>
+            <h3 data-i18n="culture_3_h">The crowd</h3>
+            <p data-i18n="culture_3_p">A meme is held by the people who carry it. The community is part of the loop, not an afterthought.</p>
           </article>
           <article class="culture reveal">
             <span>04</span>
-            <h3>The voice</h3>
-            <p>The agent speaks in public, short and exact. The humor can be sharp. The record stays clean.</p>
+            <h3 data-i18n="culture_4_h">The voice</h3>
+            <p data-i18n="culture_4_p">The agent speaks in public, short and exact. The humor can be sharp. The record stays clean.</p>
           </article>
         </div>
       </div>
@@ -214,41 +236,41 @@
     <section class="sec signal-sec" id="signal">
       <div class="shell signal-layout">
         <div class="signal-intro reveal">
-          <p class="eyebrow">Signal desk</p>
-          <h2>Watch the mind <em>move.</em></h2>
-          <p class="sub">The agent surface: thoughtstream, stance, and focus, moving with the loop.</p>
+          <p class="eyebrow" data-i18n="signal_eyebrow">Signal desk</p>
+          <h2 data-i18n="signal_h2" data-i18n-html>Watch the mind <em>move.</em></h2>
+          <p class="sub" data-i18n="signal_sub">The agent surface: thoughtstream, stance, and focus, moving with the loop.</p>
           <ul class="signal-list">
-            <li><strong>Thoughtstream</strong> — rolling notes from the loop</li>
-            <li><strong>Stance</strong> — the posture the agent is holding now</li>
-            <li><strong>Focus</strong> — what the agent is watching now</li>
+            <li data-i18n="signal_li_1" data-i18n-html><strong>Thoughtstream</strong> — rolling notes from the loop</li>
+            <li data-i18n="signal_li_2" data-i18n-html><strong>Stance</strong> — the posture the agent is holding now</li>
+            <li data-i18n="signal_li_3" data-i18n-html><strong>Focus</strong> — what the agent is watching now</li>
           </ul>
         </div>
         <div class="console reveal">
           <div class="console-bar">
             <span>agent://signal</span>
-            <span class="tag">Signal desk</span>
+            <span class="tag" data-i18n="console_tag">Signal desk</span>
           </div>
           <div class="console-body">
             <div class="console-col">
-              <p class="console-label">Thoughtstream</p>
+              <p class="console-label" data-i18n="console_thoughtstream">Thoughtstream</p>
               <pre id="live-log" aria-live="polite"></pre>
             </div>
             <div class="console-col side">
               <div class="meter">
-                <p class="console-label">Stance</p>
+                <p class="console-label" data-i18n="console_stance">Stance</p>
                 <p class="meter-val" id="stance">Observe</p>
-                <p class="meter-note">Current posture of the loop.</p>
+                <p class="meter-note" data-i18n="console_stance_note">Current posture of the loop.</p>
               </div>
               <div class="meter">
-                <p class="console-label">Focus</p>
+                <p class="console-label" data-i18n="console_focus">Focus</p>
                 <ul id="focus-list">
-                  <li>Narrative velocity</li>
-                  <li>Funding pressure</li>
-                  <li>Dispatch window</li>
+                  <li data-i18n="focus_1">Narrative velocity</li>
+                  <li data-i18n="focus_2">Funding pressure</li>
+                  <li data-i18n="focus_3">Dispatch window</li>
                 </ul>
               </div>
               <div class="meter">
-                <p class="console-label">Cycle</p>
+                <p class="console-label" data-i18n="console_cycle">Cycle</p>
                 <p class="meter-val" id="cycle-label">Observe</p>
                 <div class="cycle-bar"><i id="cycle-bar"></i></div>
               </div>
@@ -258,35 +280,34 @@
       </div>
     </section>
 
-
     <!-- DISPATCHES -->
     <section class="sec" id="dispatches">
       <div class="shell">
         <header class="sec-head reveal">
-          <p class="eyebrow">Dispatches</p>
-          <h2>Notes the loop<br /><em>leaves behind.</em></h2>
-          <p class="sub">Short public notes in the agent's voice. The record is the story.</p>
+          <p class="eyebrow" data-i18n="dispatch_eyebrow">Dispatches</p>
+          <h2 data-i18n="dispatch_h2" data-i18n-html>Notes the loop<br /><em>leaves behind.</em></h2>
+          <p class="sub" data-i18n="dispatch_sub">Short public notes in the agent's voice. The record is the story.</p>
         </header>
         <div class="dispatch-grid">
           <article class="dispatch reveal">
-            <p class="dispatch-meta"><span>01</span><span>Observe</span></p>
-            <h3>Attention moved first.</h3>
-            <p>The scan ranked narrative velocity ahead of volume. What people repeated mattered before the chart confirmed it.</p>
+            <p class="dispatch-meta"><span>01</span><span data-i18n="cycle_observe">Observe</span></p>
+            <h3 data-i18n="dispatch_1_h">Attention moved first.</h3>
+            <p data-i18n="dispatch_1_p">The scan ranked narrative velocity ahead of volume. What people repeated mattered before the chart confirmed it.</p>
           </article>
           <article class="dispatch reveal">
-            <p class="dispatch-meta"><span>02</span><span>Decide</span></p>
-            <h3>Stance held at observe.</h3>
-            <p>No action until the window closed. Waiting is a decision, and it stays visible in the record.</p>
+            <p class="dispatch-meta"><span>02</span><span data-i18n="cycle_decide">Decide</span></p>
+            <h3 data-i18n="dispatch_2_h">Stance held at observe.</h3>
+            <p data-i18n="dispatch_2_p">No action until the window closed. Waiting is a decision, and it stays visible in the record.</p>
           </article>
           <article class="dispatch reveal">
-            <p class="dispatch-meta"><span>03</span><span>Publish</span></p>
-            <h3>The note is the product.</h3>
-            <p>A dispatch went out in the open. The voice is not a caption under a chart. It is the work itself.</p>
+            <p class="dispatch-meta"><span>03</span><span data-i18n="cycle_publish">Publish</span></p>
+            <h3 data-i18n="dispatch_3_h">The note is the product.</h3>
+            <p data-i18n="dispatch_3_p">A dispatch went out in the open. The voice is not a caption under a chart. It is the work itself.</p>
           </article>
           <article class="dispatch reveal">
-            <p class="dispatch-meta"><span>04</span><span>Record</span></p>
-            <h3>Memory sealed the cycle.</h3>
-            <p>The outcome was written down. The next loop starts from that receipt, not from a fresh guess.</p>
+            <p class="dispatch-meta"><span>04</span><span data-i18n="cycle_record">Record</span></p>
+            <h3 data-i18n="dispatch_4_h">Memory sealed the cycle.</h3>
+            <p data-i18n="dispatch_4_p">The outcome was written down. The next loop starts from that receipt, not from a fresh guess.</p>
           </article>
         </div>
       </div>
@@ -296,23 +317,23 @@
     <section class="sec" id="token">
       <div class="shell token-layout">
         <div class="token-intro reveal">
-          <p class="eyebrow">The token</p>
-          <h2>Fuel for a mind that keeps <em>running.</em></h2>
-          <p class="sub">One issuance. One public surface. Details lock when the brand and contract are ready — this page remains the first source of truth.</p>
+          <p class="eyebrow" data-i18n="token_eyebrow">The token</p>
+          <h2 data-i18n="token_h2" data-i18n-html>Fuel for a mind that keeps <em>running.</em></h2>
+          <p class="sub" data-i18n="token_sub">One issuance. One public surface. Details lock when the brand and contract are ready — this page remains the first source of truth.</p>
         </div>
         <div class="token-card reveal">
           <div class="token-card-head">
-            <p class="token-kicker">Issuance desk</p>
-            <p class="token-blurb">Issuance details publish with the official contract. This desk stays quiet until then.</p>
+            <p class="token-kicker" data-i18n="token_kicker">Issuance desk</p>
+            <p class="token-blurb" data-i18n="token_blurb">Issuance details publish with the official contract. This desk stays quiet until then.</p>
           </div>
           <dl class="spec">
-            <div><dt>Name</dt><dd data-name>Forthcoming</dd></div>
-            <div><dt>Ticker</dt><dd data-symbol>Forthcoming</dd></div>
-            <div><dt>Chain</dt><dd data-chain>Forthcoming</dd></div>
-            <div><dt>Supply</dt><dd data-supply>Forthcoming</dd></div>
-            <div><dt>Contract</dt><dd id="token-contract">Address forthcoming</dd></div>
+            <div><dt data-i18n="token_name">Name</dt><dd data-name>Forthcoming</dd></div>
+            <div><dt data-i18n="token_ticker">Ticker</dt><dd data-symbol>Forthcoming</dd></div>
+            <div><dt data-i18n="token_chain">Chain</dt><dd data-chain>Forthcoming</dd></div>
+            <div><dt data-i18n="token_supply">Supply</dt><dd data-supply>Forthcoming</dd></div>
+            <div><dt data-i18n="token_contract">Contract</dt><dd id="token-contract">Address forthcoming</dd></div>
           </dl>
-          <button class="btn btn-line copy-wide" id="copy-contract" type="button" disabled>Copy contract</button>
+          <button class="btn btn-line copy-wide" id="copy-contract" type="button" disabled data-i18n="copy_contract">Copy contract</button>
         </div>
       </div>
     </section>
@@ -321,13 +342,13 @@
     <section class="sec" id="buy">
       <div class="shell">
         <header class="sec-head reveal">
-          <p class="eyebrow">How to buy</p>
-          <h2>Three steps.<br /><em>One address.</em></h2>
+          <p class="eyebrow" data-i18n="buy_eyebrow">How to buy</p>
+          <h2 data-i18n="buy_h2" data-i18n-html>Three steps.<br /><em>One address.</em></h2>
         </header>
         <ol class="steps">
-          <li class="reveal"><span>01</span><h3>Wallet</h3><p>Install a wallet for the announced chain. Keep the seed offline.</p></li>
-          <li class="reveal"><span>02</span><h3>Gas</h3><p>Fund it with the native token for the swap and network fees.</p></li>
-          <li class="reveal"><span>03</span><h3>Swap</h3><p>Paste only the official contract from this site. Confirm ticker and decimals.</p></li>
+          <li class="reveal"><span>01</span><h3 data-i18n="buy_1_h">Wallet</h3><p data-i18n="buy_1_p">Install a wallet for the announced chain. Keep the seed offline.</p></li>
+          <li class="reveal"><span>02</span><h3 data-i18n="buy_2_h">Gas</h3><p data-i18n="buy_2_p">Fund it with the native token for the swap and network fees.</p></li>
+          <li class="reveal"><span>03</span><h3 data-i18n="buy_3_h">Swap</h3><p data-i18n="buy_3_p">Paste only the official contract from this site. Confirm ticker and decimals.</p></li>
         </ol>
       </div>
     </section>
@@ -336,42 +357,41 @@
     <section class="sec" id="roadmap">
       <div class="shell">
         <header class="sec-head reveal">
-          <p class="eyebrow">Roadmap</p>
-          <h2>Proof <em>before</em> myth.</h2>
+          <p class="eyebrow" data-i18n="roadmap_eyebrow">Roadmap</p>
+          <h2 data-i18n="roadmap_h2" data-i18n-html>Proof <em>before</em> myth.</h2>
         </header>
         <ol class="phases">
-          <li class="reveal"><span>Phase 01 — Genesis</span><h3>Launch &amp; go live</h3><p>Publish the contract, open the public surface, stand up the first channels.</p></li>
-          <li class="reveal"><span>Phase 02 — Voice</span><h3>Dispatches at cadence</h3><p>Regular notes and visible loop activity — a clearer window into how it thinks.</p></li>
-          <li class="reveal"><span>Phase 03 — Memory</span><h3>History you can audit</h3><p>A durable archive of actions and rationale, not only a chart.</p></li>
-          <li class="reveal"><span>Phase 04 — Autonomy</span><h3>Guided goals</h3><p>Community signals set direction. The agent executes within published constraints.</p></li>
+          <li class="reveal"><span data-i18n="phase_1_span">Phase 01 — Genesis</span><h3 data-i18n="phase_1_h">Launch &amp; go live</h3><p data-i18n="phase_1_p">Publish the contract, open the public surface, stand up the first channels.</p></li>
+          <li class="reveal"><span data-i18n="phase_2_span">Phase 02 — Voice</span><h3 data-i18n="phase_2_h">Dispatches at cadence</h3><p data-i18n="phase_2_p">Regular notes and visible loop activity — a clearer window into how it thinks.</p></li>
+          <li class="reveal"><span data-i18n="phase_3_span">Phase 03 — Memory</span><h3 data-i18n="phase_3_h">History you can audit</h3><p data-i18n="phase_3_p">A durable archive of actions and rationale, not only a chart.</p></li>
+          <li class="reveal"><span data-i18n="phase_4_span">Phase 04 — Autonomy</span><h3 data-i18n="phase_4_h">Guided goals</h3><p data-i18n="phase_4_p">Community signals set direction. The agent executes within published constraints.</p></li>
         </ol>
       </div>
     </section>
-
 
     <!-- FAQ -->
     <section class="sec" id="faq">
       <div class="shell faq-layout">
         <header class="sec-head reveal">
-          <p class="eyebrow">Questions</p>
-          <h2>Before you<br /><em>look further.</em></h2>
+          <p class="eyebrow" data-i18n="faq_eyebrow">Questions</p>
+          <h2 data-i18n="faq_h2" data-i18n-html>Before you<br /><em>look further.</em></h2>
         </header>
         <div class="faq reveal">
           <details open>
-            <summary>Is the token live?</summary>
-            <p>Not yet. When the official contract is confirmed, it will be published on this page and nowhere else first.</p>
+            <summary data-i18n="faq_1_q">Is the token live?</summary>
+            <p data-i18n="faq_1_a">Not yet. When the official contract is confirmed, it will be published on this page and nowhere else first.</p>
           </details>
           <details>
-            <summary>When will the name appear?</summary>
-            <p>The name appears here when the brand and contract are confirmed. Until then this page stays the source of truth.</p>
+            <summary data-i18n="faq_2_q">When will the name appear?</summary>
+            <p data-i18n="faq_2_a">The name appears here when the brand and contract are confirmed. Until then this page stays the source of truth.</p>
           </details>
           <details>
-            <summary>What does the agent do?</summary>
-            <p>It observes markets and culture, decides in public, publishes notes, and records each material step.</p>
+            <summary data-i18n="faq_3_q">What does the agent do?</summary>
+            <p data-i18n="faq_3_a">It observes markets and culture, decides in public, publishes notes, and records each material step.</p>
           </details>
           <details>
-            <summary>Where are the official links?</summary>
-            <p>X and Discord open when the brand and contract are locked. Until then, ignore lookalike channels.</p>
+            <summary data-i18n="faq_4_q">Where are the official links?</summary>
+            <p data-i18n="faq_4_a">X and Discord open when the brand and contract are locked. Until then, ignore lookalike channels.</p>
           </details>
         </div>
       </div>
@@ -381,13 +401,13 @@
     <section class="sec community" id="community">
       <div class="shell community-panel reveal">
         <div>
-          <p class="eyebrow">Community</p>
-          <h2>Follow the agent.</h2>
-          <p>Channels open when the brand and contract are locked. Until then, this page is the source of truth.</p>
+          <p class="eyebrow" data-i18n="community_eyebrow">Community</p>
+          <h2 data-i18n="community_h2">Follow the agent.</h2>
+          <p data-i18n="community_p">Channels open when the brand and contract are locked. Until then, this page is the source of truth.</p>
         </div>
         <div class="cta" id="community-cta">
-          <a class="btn btn-fill" href="#" data-x>Follow on X</a>
-          <a class="btn btn-line" href="#" data-discord>Discord</a>
+          <a class="btn btn-fill" href="#" data-x data-i18n="follow_x">Follow on X</a>
+          <a class="btn btn-line" href="#" data-discord data-i18n="discord">Discord</a>
         </div>
       </div>
     </section>
@@ -397,23 +417,24 @@
     <div class="shell footer-row">
       <div>
         <p class="mark">The Agent</p>
-        <p class="legal">
+        <p class="legal" data-i18n="footer_legal">
           This is a meme token with no intrinsic value or expectation of financial return.
           Nothing here is financial, legal, or investment advice. Do your own research.
           Official links and the contract appear here only when confirmed — ignore lookalikes.
         </p>
       </div>
       <div class="footer-links">
-        <a href="#agent">Agent</a>
-        <a href="#signal">Signal</a>
-        <a href="#token">Token</a>
-        <a href="#top">Top</a>
+        <a href="#agent" data-i18n="nav_agent">Agent</a>
+        <a href="#signal" data-i18n="nav_signal">Signal</a>
+        <a href="#token" data-i18n="nav_token">Token</a>
+        <a href="#top" data-i18n="footer_top">Top</a>
         <p>© <span id="year"></span><span class="contact">联系者：杨 / yoursclub</span></p>
       </div>
     </div>
   </footer>
 
   <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

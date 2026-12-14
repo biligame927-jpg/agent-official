@@ -1,5 +1,7 @@
 (() => {
   const cfg = window.SITE || {};
+  const I18N = window.I18N;
+  const t = (key) => (I18N && typeof I18N.t === "function" ? I18N.t(key) : key);
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
@@ -8,50 +10,110 @@
     const s = (v == null ? "" : String(v)).trim();
     return s || fb;
   };
-  document.querySelectorAll("[data-name]").forEach((el) => (el.textContent = or(cfg.name, "Forthcoming")));
-  document.querySelectorAll("[data-symbol]").forEach((el) => {
-    const sym = or(cfg.symbol, "");
-    const tick = or(cfg.ticker, "");
-    el.textContent = sym || (tick ? "$" + tick : "Forthcoming");
-  });
-  document.querySelectorAll("[data-chain]").forEach((el) => (el.textContent = or(cfg.chain, "Forthcoming")));
-  document.querySelectorAll("[data-supply]").forEach((el) => (el.textContent = or(cfg.supply, "Forthcoming")));
-  document.querySelectorAll("[data-buy]").forEach((el) => { if (cfg.buyUrl) el.setAttribute("href", cfg.buyUrl); });
-  document.querySelectorAll("[data-x]").forEach((el) => el.setAttribute("href", cfg.xUrl || "#"));
-  document.querySelectorAll("[data-discord]").forEach((el) => el.setAttribute("href", cfg.discordUrl || "#"));
+
   const real = (u) => u && u !== "#";
-  if (!real(cfg.xUrl) && !real(cfg.discordUrl)) {
+
+  function applyConfigPlaceholders() {
+    const forthcoming = t("forthcoming");
+    document.querySelectorAll("[data-name]").forEach((el) => (el.textContent = or(cfg.name, forthcoming)));
+    document.querySelectorAll("[data-symbol]").forEach((el) => {
+      const sym = or(cfg.symbol, "");
+      const tick = or(cfg.ticker, "");
+      el.textContent = sym || (tick ? "$" + tick : forthcoming);
+    });
+    document.querySelectorAll("[data-chain]").forEach((el) => (el.textContent = or(cfg.chain, forthcoming)));
+    document.querySelectorAll("[data-supply]").forEach((el) => (el.textContent = or(cfg.supply, forthcoming)));
+  }
+
+  function applyLinks() {
+    document.querySelectorAll("[data-buy]").forEach((el) => {
+      if (cfg.buyUrl) el.setAttribute("href", cfg.buyUrl);
+    });
+    document.querySelectorAll("[data-x]").forEach((el) => el.setAttribute("href", cfg.xUrl || "#"));
+    document.querySelectorAll("[data-discord]").forEach((el) => el.setAttribute("href", cfg.discordUrl || "#"));
+  }
+
+  function applyCommunitySoon() {
     const box = document.getElementById("community-cta");
-    if (box) box.innerHTML = '<span class="soon">X and Discord open at launch</span>';
+    if (!box) return;
+    if (!real(cfg.xUrl) && !real(cfg.discordUrl)) {
+      box.innerHTML = '<span class="soon">' + t("soon") + "</span>";
+    } else {
+      // restore buttons if language switched after soon was injected
+      if (!box.querySelector("[data-x]")) {
+        box.innerHTML =
+          '<a class="btn btn-fill" href="' +
+          (cfg.xUrl || "#") +
+          '" data-x>' +
+          t("follow_x") +
+          '</a><a class="btn btn-line" href="' +
+          (cfg.discordUrl || "#") +
+          '" data-discord>' +
+          t("discord") +
+          "</a>";
+      } else {
+        const x = box.querySelector("[data-x]");
+        const d = box.querySelector("[data-discord]");
+        if (x) x.textContent = t("follow_x");
+        if (d) d.textContent = t("discord");
+      }
+    }
   }
 
   const contractDisplay = document.getElementById("contract-display");
   const tokenContract = document.getElementById("token-contract");
   const copyBtn = document.getElementById("copy-contract");
   const hasContract = Boolean(cfg.contract && String(cfg.contract).trim());
-  if (hasContract) {
-    const full = String(cfg.contract).trim();
-    const short = full.length > 16 ? full.slice(0, 6) + "…" + full.slice(-4) : full;
-    if (contractDisplay) contractDisplay.textContent = short;
-    if (tokenContract) tokenContract.textContent = full;
-    if (copyBtn) {
-      copyBtn.disabled = false;
-      copyBtn.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(full);
-          copyBtn.textContent = "Copied";
-          setTimeout(() => (copyBtn.textContent = "Copy contract"), 1400);
-        } catch (_) {
-          copyBtn.textContent = "Failed";
-          setTimeout(() => (copyBtn.textContent = "Copy contract"), 1400);
-        }
-      });
+  const fullContract = hasContract ? String(cfg.contract).trim() : "";
+  const shortContract =
+    hasContract && fullContract.length > 16
+      ? fullContract.slice(0, 6) + "…" + fullContract.slice(-4)
+      : fullContract;
+
+  function applyContract() {
+    if (hasContract) {
+      if (contractDisplay) contractDisplay.textContent = shortContract;
+      if (tokenContract) tokenContract.textContent = fullContract;
+      if (copyBtn) {
+        copyBtn.disabled = false;
+        if (copyBtn.dataset.state !== "flash") copyBtn.textContent = t("copy_contract");
+      }
+    } else {
+      const pending = t("address_forthcoming");
+      if (contractDisplay) contractDisplay.textContent = pending;
+      if (tokenContract) tokenContract.textContent = pending;
+      if (copyBtn) {
+        copyBtn.disabled = true;
+        copyBtn.textContent = t("copy_contract");
+      }
     }
-  } else {
-    if (contractDisplay) contractDisplay.textContent = "Address forthcoming";
-    if (tokenContract) tokenContract.textContent = "Address forthcoming";
-    if (copyBtn) copyBtn.disabled = true;
   }
+
+  if (copyBtn && hasContract) {
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(fullContract);
+        copyBtn.dataset.state = "flash";
+        copyBtn.textContent = t("copied");
+        setTimeout(() => {
+          copyBtn.dataset.state = "";
+          copyBtn.textContent = t("copy_contract");
+        }, 1400);
+      } catch (_) {
+        copyBtn.dataset.state = "flash";
+        copyBtn.textContent = t("copy_failed");
+        setTimeout(() => {
+          copyBtn.dataset.state = "";
+          copyBtn.textContent = t("copy_contract");
+        }, 1400);
+      }
+    });
+  }
+
+  applyConfigPlaceholders();
+  applyLinks();
+  applyCommunitySoon();
+  applyContract();
 
   const header = document.querySelector(".site-header");
   const onScrollHeader = () => header && header.classList.toggle("scrolled", window.scrollY > 14);
@@ -94,53 +156,55 @@
     reveals.forEach((el) => el.classList.add("in"));
   }
 
-  // loop highlight
+  // loop highlight — labels always pulled from current language
   const loopItems = Array.from(document.querySelectorAll(".loop-steps li"));
   const cycleLabel = document.getElementById("cycle-label");
   const cycleBar = document.getElementById("cycle-bar");
   const stanceEl = document.getElementById("stance");
-  const names = ["Observe", "Decide", "Publish", "Record"];
-  const stances = ["Observe", "Hold", "Publish", "Record"];
+  const cycleKeys = ["cycle_observe", "cycle_decide", "cycle_publish", "cycle_record"];
+  const stanceKeys = ["stance_observe", "stance_hold", "stance_publish", "stance_record"];
   let loopIdx = 0;
   const setLoop = (i) => {
     loopIdx = i % 4;
     loopItems.forEach((li, n) => li.classList.toggle("active", n === loopIdx));
-    if (cycleLabel) cycleLabel.textContent = names[loopIdx];
-    if (cycleBar) cycleBar.style.marginLeft = (loopIdx * 25) + '%';
-    if (stanceEl) stanceEl.textContent = stances[loopIdx];
+    if (cycleLabel) cycleLabel.textContent = t(cycleKeys[loopIdx]);
+    if (cycleBar) cycleBar.style.marginLeft = loopIdx * 25 + "%";
+    if (stanceEl) stanceEl.textContent = t(stanceKeys[loopIdx]);
   };
   setLoop(0);
   if (!reduce && loopItems.length) setInterval(() => setLoop(loopIdx + 1), 2200);
 
-  // signal log
+  // signal log — messages from i18n so language sticks
   const logEl = document.getElementById("live-log");
-  const lines = [
-    { t: "03:00:04", m: "boot · memory map ok", c: "ok" },
-    { t: "03:00:12", m: "scanned 1,204 posts · sentiment: curious", c: "" },
-    { t: "03:00:28", m: "ranked narratives · velocity rising", c: "" },
-    { t: "03:00:41", m: "drafted dispatch #041 · holding window", c: "" },
-    { t: "03:00:55", m: "published dispatch #041", c: "ok" },
-    { t: "03:01:10", m: "treasury check · stance: observe", c: "" },
-    { t: "03:01:26", m: "funding pressure flagged · no action", c: "" },
-    { t: "03:01:48", m: "memory write · cycle sealed", c: "ok" },
-    { t: "03:02:05", m: "heartbeat · online", c: "ok" },
+  const logMeta = [
+    { t: "03:00:04", key: "log_1", c: "ok" },
+    { t: "03:00:12", key: "log_2", c: "" },
+    { t: "03:00:28", key: "log_3", c: "" },
+    { t: "03:00:41", key: "log_4", c: "" },
+    { t: "03:00:55", key: "log_5", c: "ok" },
+    { t: "03:01:10", key: "log_6", c: "" },
+    { t: "03:01:26", key: "log_7", c: "" },
+    { t: "03:01:48", key: "log_8", c: "ok" },
+    { t: "03:02:05", key: "log_9", c: "ok" },
   ];
+  let logCount = 0;
   const renderLog = (n) => {
     if (!logEl) return;
-    logEl.innerHTML = lines
+    logCount = n;
+    logEl.innerHTML = logMeta
       .slice(0, n)
-      .map((r) => `<span class="ts">[${r.t}]</span> <span class="${r.c}">${r.m}</span>`)
+      .map((r) => '<span class="ts">[' + r.t + ']</span> <span class="' + r.c + '">' + t(r.key) + "</span>")
       .join("\n");
   };
   if (logEl) {
-    if (reduce) renderLog(lines.length);
+    if (reduce) renderLog(logMeta.length);
     else {
       let i = 0;
       renderLog(0);
       const tick = () => {
-        i = Math.min(i + 1, lines.length);
+        i = Math.min(i + 1, logMeta.length);
         renderLog(i);
-        if (i < lines.length) setTimeout(tick, 600 + Math.random() * 500);
+        if (i < logMeta.length) setTimeout(tick, 600 + Math.random() * 500);
         else
           setTimeout(() => {
             i = 0;
@@ -151,6 +215,16 @@
       setTimeout(tick, 350);
     }
   }
+
+  // When language changes: refresh all dynamic strings without resetting to English
+  window.addEventListener("site:lang", () => {
+    applyConfigPlaceholders();
+    applyCommunitySoon();
+    applyContract();
+    setLoop(loopIdx);
+    if (logEl) renderLog(logCount || (reduce ? logMeta.length : logCount));
+  });
+
 
   /* =========================================================
      Motion field — page-wide ambient + hero agent core
