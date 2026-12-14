@@ -35,7 +35,7 @@
             <button type="button" role="option" data-lang-option="ko">한국어</button>
           </div>
         </div>
-        <a class="chip" href="#token" data-buy data-i18n="nav_buy">Buy</a>
+        <a class="chip" href="#buy" data-buy data-i18n="nav_buy">Buy</a>
         <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Menu" data-i18n-aria="menu_aria"><i></i><i></i></button>
       </div>
     </div>
@@ -47,7 +47,7 @@
       <a href="#token" data-i18n="nav_token">Token</a>
       <a href="#roadmap" data-i18n="nav_roadmap">Roadmap</a>
       <a href="#community" data-i18n="nav_community">Community</a>
-      <a href="#token" data-buy data-i18n="nav_buy">Buy</a>
+      <a href="#buy" data-buy data-i18n="nav_buy">Buy</a>
       <div class="lang lang-drawer" id="lang-drawer">
         <p class="lang-drawer-label" data-i18n="lang_aria">Language</p>
         <div class="lang-drawer-opts">
@@ -77,7 +77,7 @@
           and records every material step — funded by a token of its own.
         </p>
         <div class="cta">
-          <a class="btn btn-fill" href="#token" data-buy data-i18n="hero_cta_buy">Buy the token</a>
+          <a class="btn btn-fill" href="#buy" data-buy data-i18n="hero_cta_buy">Buy the token</a>
           <a class="btn btn-line" href="#signal" data-i18n="hero_cta_signal">Open the signal</a>
         </div>
         <div class="hero-stats" aria-hidden="true">
@@ -343,13 +343,83 @@
       <div class="shell">
         <header class="sec-head reveal">
           <p class="eyebrow" data-i18n="buy_eyebrow">How to buy</p>
-          <h2 data-i18n="buy_h2" data-i18n-html>Three steps.<br /><em>One address.</em></h2>
+          <h2 data-i18n="buy_h2" data-i18n-html>Three steps.<br /><em>Then swap.</em></h2>
         </header>
         <ol class="steps">
           <li class="reveal"><span>01</span><h3 data-i18n="buy_1_h">Wallet</h3><p data-i18n="buy_1_p">Install a wallet for the announced chain. Keep the seed offline.</p></li>
           <li class="reveal"><span>02</span><h3 data-i18n="buy_2_h">Gas</h3><p data-i18n="buy_2_p">Fund it with the native token for the swap and network fees.</p></li>
-          <li class="reveal"><span>03</span><h3 data-i18n="buy_3_h">Swap</h3><p data-i18n="buy_3_p">Paste only the official contract from this site. Confirm ticker and decimals.</p></li>
+          <li class="reveal"><span>03</span><h3 data-i18n="buy_3_h">Swap</h3><p data-i18n="buy_3_p">Connect below. The official token unlocks when its contract is published on this site.</p></li>
         </ol>
+
+        <div class="swap-desk reveal" id="swap-root">
+          <div class="swap-desk-head">
+            <div>
+              <p class="token-kicker" id="swap-title">Swap desk</p>
+              <p class="swap-lead" id="swap-sub">On-chain trade through your wallet. The project token appears here when its contract is published on this page.</p>
+            </div>
+            <div class="swap-desk-meta">
+              <span class="swap-pill" id="swap-network-note" title="BNB Smart Chain">BSC</span>
+              <span class="swap-pill swap-account-wrap" id="swap-account-wrap" hidden><span id="swap-account"></span></span>
+              <button class="btn btn-line swap-connect" id="swap-connect" type="button">Connect wallet</button>
+            </div>
+          </div>
+
+          <div class="swap-console">
+            <div class="swap-lane">
+              <div class="swap-lane-top">
+                <span class="swap-lane-label" id="swap-label-in">You pay</span>
+                <button type="button" class="swap-ghost" id="swap-max">Max</button>
+              </div>
+              <div class="swap-lane-main">
+                <input id="swap-amount-in" class="swap-field" type="text" inputmode="decimal" placeholder="0.0" autocomplete="off" spellcheck="false" />
+                <button type="button" class="swap-asset" id="swap-token-in"><span data-sym>BNB</span><svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+              </div>
+              <p class="swap-bal" id="swap-bal-in">Balance —</p>
+            </div>
+
+            <div class="swap-bridge">
+              <button type="button" class="swap-flip" id="swap-flip" aria-label="Flip tokens">
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M4.5 10.5L8 14l3.5-3.5M11.5 5.5L8 2 4.5 5.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+
+            <div class="swap-lane">
+              <div class="swap-lane-top">
+                <span class="swap-lane-label" id="swap-label-out">You receive</span>
+              </div>
+              <div class="swap-lane-main">
+                <input id="swap-amount-out" class="swap-field" type="text" inputmode="decimal" placeholder="0.0" autocomplete="off" spellcheck="false" readonly />
+                <button type="button" class="swap-asset" id="swap-token-out"><span data-sym>The Agent</span><svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+              </div>
+              <p class="swap-bal" id="swap-bal-out">Balance —</p>
+            </div>
+
+            <div class="swap-meter" id="swap-details" hidden>
+              <div><span id="swap-detail-rate">Rate</span><strong id="swap-rate">—</strong></div>
+              <div><span id="swap-detail-impact">Price impact</span><strong id="swap-impact">—</strong></div>
+              <div><span id="swap-detail-min">Minimum received</span><strong id="swap-min">—</strong></div>
+              <div>
+                <span id="swap-detail-slip">Slippage</span>
+                <button type="button" class="swap-ghost swap-slip" id="swap-slip-edit"><strong id="swap-slip">1.00%</strong></button>
+              </div>
+              <div class="swap-meter-wide"><span id="swap-detail-route">Route</span><strong id="swap-route">—</strong></div>
+            </div>
+
+            <button type="button" class="btn btn-fill swap-cta" id="swap-action">Connect wallet</button>
+            <p class="swap-status" id="swap-status" role="status"></p>
+            <a class="swap-tx" id="swap-tx" href="#" target="_blank" rel="noopener" hidden>View on explorer</a>
+          </div>
+
+          <div class="swap-sheet" id="swap-picker" hidden>
+            <div class="swap-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="swap-picker-title">
+              <div class="swap-sheet-head">
+                <p class="token-kicker" id="swap-picker-title">Select token</p>
+                <button type="button" class="swap-sheet-x" id="swap-picker-close" aria-label="Close">×</button>
+              </div>
+              <div class="swap-sheet-list" id="swap-picker-list"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -435,6 +505,8 @@
 
   <script src="js/config.js"></script>
   <script src="js/i18n.js"></script>
+  <script src="js/vendor/ethers.umd.min.js"></script>
+  <script src="js/swap.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
