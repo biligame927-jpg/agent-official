@@ -358,7 +358,7 @@
               <p class="swap-lead" id="swap-sub">On-chain trade through your wallet. The project token appears here when its contract is published on this page.</p>
             </div>
             <div class="swap-desk-meta">
-              <span class="swap-pill" id="swap-network-note" title="BNB Smart Chain">BSC</span>
+              <span class="swap-pill" id="swap-network-note" title="BNB Smart Chain"><span class="swap-pill-logo" data-chain-logo aria-hidden="true"></span><span data-chain-name>BSC</span></span>
               <span class="swap-pill swap-account-wrap" id="swap-account-wrap" hidden><span id="swap-account"></span></span>
               <button class="btn btn-line swap-connect" id="swap-connect" type="button">Connect wallet</button>
             </div>
@@ -372,7 +372,7 @@
               </div>
               <div class="swap-lane-main">
                 <input id="swap-amount-in" class="swap-field" type="text" inputmode="decimal" placeholder="0.0" autocomplete="off" spellcheck="false" />
-                <button type="button" class="swap-asset" id="swap-token-in"><span data-sym>BNB</span><svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+                <button type="button" class="swap-asset" id="swap-token-in"><span class="swap-asset-logo" data-logo aria-hidden="true"></span><span data-sym>BNB</span><svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
               </div>
               <p class="swap-bal" id="swap-bal-in">Balance —</p>
             </div>
@@ -389,7 +389,7 @@
               </div>
               <div class="swap-lane-main">
                 <input id="swap-amount-out" class="swap-field" type="text" inputmode="decimal" placeholder="0.0" autocomplete="off" spellcheck="false" readonly />
-                <button type="button" class="swap-asset" id="swap-token-out"><span data-sym>The Agent</span><svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+                <button type="button" class="swap-asset" id="swap-token-out"><span class="swap-asset-logo" data-logo aria-hidden="true"></span><span data-sym>The Agent</span><svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
               </div>
               <p class="swap-bal" id="swap-bal-out">Balance —</p>
             </div>
@@ -416,7 +416,22 @@
                 <p class="token-kicker" id="swap-picker-title">Select token</p>
                 <button type="button" class="swap-sheet-x" id="swap-picker-close" aria-label="Close">×</button>
               </div>
+              <label class="swap-search" for="swap-picker-search">
+                <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                <input id="swap-picker-search" type="text" placeholder="Search name or paste address" autocomplete="off" spellcheck="false" aria-label="Search name or paste address" />
+              </label>
+              <div class="swap-netline">
+                <span class="swap-netline-label" id="swap-picker-net-label">Network</span>
+                <span class="swap-netchip" id="swap-picker-net"><span class="swap-pill-logo" data-chain-logo aria-hidden="true"></span><span data-chain-name>BNB Chain</span></span>
+              </div>
+              <div class="swap-popular" id="swap-popular-wrap">
+                <p class="swap-popular-label" id="swap-popular-label">Popular tokens</p>
+                <div class="swap-popular-row" id="swap-popular"></div>
+              </div>
+              <p class="swap-list-label" id="swap-list-label">Token list</p>
               <div class="swap-sheet-list" id="swap-picker-list"></div>
+              <div class="swap-import" id="swap-import" hidden></div>
+              <p class="swap-sheet-empty" id="swap-picker-empty" hidden>No tokens found.</p>
             </div>
           </div>
         </div>

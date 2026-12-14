@@ -390,7 +390,7 @@ html[lang="ko"] .lead{max-width:36rem}
 .swap-sheet-name{font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;color:var(--mute)}
 @media(max-width:520px){
   .swap-desk-head{align-items:start}
-  .swap-asset{max-width:42%;padding:.35rem .55rem;font-size:.92rem}
+  .swap-asset{max-width:56%;font-size:.92rem}
   .swap-field{font-size:1.55rem}
   .swap-console{padding:.95rem}
 }
@@ -398,3 +398,62 @@ html[lang="ko"] .lead{max-width:36rem}
   .swap-console::after{animation:none}
 }
 
+
+/* Token logos in the swap desk and picker */
+.tok-logo{position:relative;display:inline-grid;place-items:center;flex-shrink:0;width:1.55rem;height:1.55rem;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.05);box-shadow:0 0 0 1px rgba(243,240,234,.14),0 2px 8px rgba(0,0,0,.35)}
+.tok-logo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.tok-logo-fallback{background:linear-gradient(145deg,rgba(139,156,255,.35),rgba(201,184,255,.12));color:var(--ink);font-family:var(--mono);font-size:.58rem;font-weight:500;letter-spacing:0;text-transform:uppercase}
+.tok-logo-agent{background:radial-gradient(circle at 35% 30%,#1d1f33,#0a0a10 70%)}
+.tok-logo-agent svg{display:block;width:100%;height:100%}
+.tok-logo-pending::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(201,184,255,.55)}
+.swap-asset{padding:.3rem .65rem .3rem .32rem;gap:.5rem}
+.swap-asset .tok-logo{width:1.7rem;height:1.7rem}
+.swap-pill-logo{display:inline-grid;place-items:center;width:1rem;height:1rem;border-radius:50%;overflow:hidden;margin-right:.4rem}
+.swap-pill-logo img{display:block;width:100%;height:100%;object-fit:cover}
+.swap-pill-logo:empty{display:none}
+
+.swap-sheet-panel{display:flex;flex-direction:column;max-height:min(92vh,860px);overflow:hidden}
+.swap-sheet-head{margin-bottom:.8rem}
+.swap-search{display:flex;align-items:center;gap:.6rem;padding:.65rem .85rem;border-radius:12px;border:1px solid var(--line2);background:rgba(7,7,10,.6);color:var(--mute);transition:border-color .2s,box-shadow .2s}
+.swap-search:focus-within{border-color:rgba(139,156,255,.6);box-shadow:0 0 0 3px rgba(139,156,255,.14);color:var(--accent2)}
+.swap-search svg{flex-shrink:0}
+.swap-search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:.95rem;outline:none}
+.swap-search input::placeholder{color:rgba(243,240,234,.36)}
+.swap-netline{display:flex;align-items:center;gap:.6rem;margin:.85rem 0 .1rem}
+.swap-netline-label,.swap-popular-label,.swap-list-label{margin:0;font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.swap-netchip{display:inline-flex;align-items:center;padding:.28rem .65rem .28rem .35rem;border-radius:999px;border:1px solid rgba(139,156,255,.35);background:rgba(139,156,255,.08);font-size:.8rem;color:var(--ink)}
+.swap-netchip .swap-pill-logo{width:1.15rem;height:1.15rem}
+.swap-popular{margin-top:.85rem;padding-bottom:.9rem;border-bottom:1px solid var(--line)}
+.swap-popular[hidden]{display:none!important}
+.swap-popular-row{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.55rem}
+.swap-chip{display:inline-flex;align-items:center;gap:.42rem;padding:.26rem .7rem .26rem .28rem;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.025);font-size:.84rem;font-weight:560;color:var(--soft);transition:border-color .18s,background .18s,color .18s}
+.swap-chip .tok-logo{width:1.35rem;height:1.35rem;box-shadow:none}
+.swap-chip:hover:not(:disabled){border-color:rgba(201,184,255,.55);background:rgba(139,156,255,.12);color:#fff}
+.swap-chip.is-active{border-color:rgba(139,156,255,.6);background:rgba(139,156,255,.16);color:#fff}
+.swap-chip:disabled{opacity:.38;cursor:not-allowed}
+.swap-list-label{margin:.85rem 0 .45rem}
+.swap-sheet-list{display:grid;gap:.25rem;overflow:auto;min-height:0;flex:1 1 auto;padding-right:.15rem;scrollbar-width:thin;scrollbar-color:rgba(139,156,255,.35) transparent}
+.swap-sheet-item{flex-direction:row;align-items:center;gap:.75rem;padding:.6rem .7rem}
+.swap-sheet-item .tok-logo{width:2.1rem;height:2.1rem}
+.swap-sheet-text{display:flex;flex-direction:column;gap:.15rem;min-width:0;flex:1}
+.swap-sheet-sym{display:flex;align-items:center;gap:.45rem}
+.swap-sheet-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.swap-sheet-side{display:flex;flex-direction:column;align-items:flex-end;gap:.12rem;margin-left:auto;font-family:var(--mono);font-size:.68rem;color:var(--mute);white-space:nowrap}
+.swap-sheet-bal{color:var(--soft)}
+.swap-sheet-item.is-selected{border-color:rgba(139,156,255,.35);background:rgba(139,156,255,.09)}
+.swap-sheet-item[aria-current="true"]{cursor:default}
+.swap-tag{display:inline-flex;padding:.08rem .38rem;border-radius:999px;border:1px solid rgba(232,213,168,.35);font-family:var(--mono);font-size:.56rem;letter-spacing:.08em;text-transform:uppercase;color:var(--warm);font-weight:400}
+.swap-import{margin-top:.4rem}
+.swap-import[hidden],.swap-sheet-empty[hidden]{display:none!important}
+.swap-import-card{display:flex;align-items:center;gap:.75rem;padding:.7rem .75rem;border-radius:12px;border:1px solid rgba(232,213,168,.28);background:rgba(232,213,168,.04)}
+.swap-import-card .tok-logo{width:2.1rem;height:2.1rem}
+.swap-import-card .btn{min-height:2.1rem;padding:.35rem .85rem;font-size:.85rem;margin-left:auto;flex-shrink:0}
+.swap-import-note{margin:.5rem .2rem 0;font-size:.76rem;line-height:1.45;color:var(--mute)}
+.swap-import-status{margin:.2rem .2rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:var(--mute)}
+.swap-sheet-empty{margin:.6rem .2rem;color:var(--mute);font-size:.9rem;text-align:center}
+@media(max-width:520px){
+  .swap-asset{padding:.28rem .5rem .28rem .28rem;gap:.4rem}
+  .swap-asset .tok-logo{width:1.5rem;height:1.5rem}
+  .swap-sheet-panel{max-height:88vh;padding:1rem .9rem 1.1rem}
+  .swap-sheet-item{padding:.55rem .55rem;gap:.65rem}
+}
