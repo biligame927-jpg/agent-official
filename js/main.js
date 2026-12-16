@@ -21,7 +21,13 @@
       const tick = or(cfg.ticker, "");
       el.textContent = sym || (tick ? "$" + tick : forthcoming);
     });
-    document.querySelectorAll("[data-chain]").forEach((el) => (el.textContent = or(cfg.chain, forthcoming)));
+    document.querySelectorAll("[data-chain]").forEach((el) => {
+      const raw = or(cfg.chain, "");
+      if (!raw) el.textContent = forthcoming;
+      else if (/^(bsc|bnb|bnb smart chain|56)$/i.test(raw)) el.textContent = "BNB Smart Chain (BSC)";
+      else if (/^(ethereum|eth|mainnet|1)$/i.test(raw)) el.textContent = "Ethereum";
+      else el.textContent = raw;
+    });
     document.querySelectorAll("[data-supply]").forEach((el) => (el.textContent = or(cfg.supply, forthcoming)));
   }
 
@@ -73,7 +79,14 @@
   function applyContract() {
     if (hasContract) {
       if (contractDisplay) contractDisplay.textContent = shortContract;
-      if (tokenContract) tokenContract.textContent = fullContract;
+      if (tokenContract) {
+        const link = tokenContract.querySelector("a");
+        if (link && link.textContent.trim() === fullContract) {
+          /* keep the explorer link rendered in the page */
+        } else {
+          tokenContract.textContent = fullContract;
+        }
+      }
       if (copyBtn) {
         copyBtn.disabled = false;
         if (copyBtn.dataset.state !== "flash") copyBtn.textContent = t("copy_contract");

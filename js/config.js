@@ -1,17 +1,16 @@
-/* Fill when brand/token details are confirmed.
-   Empty name/ticker/symbol must not invent a brand on the page.
-
-   Swap: paste the token contract into SITE.contract.
-   SITE.chain accepts "bsc" | "ethereum" (empty → swap defaults to BSC). */
+/* Aevon — official token details (BSC).
+   Swap: SITE.contract is the AEVON contract. tradingOpen stays false until
+   trading opens (January 2027); the swap desk then shows the launch notice
+   instead of quotes. */
 window.SITE = {
-  name: "",
-  ticker: "",
-  symbol: "",
-  chain: "",
-  supply: "",
+  name: "Aevon",
+  ticker: "AEVON",
+  symbol: "$AEVON",
+  chain: "bsc",
+  supply: "1,000,000,000",
   liquidity: "",
-  /* Paste the official token contract address here when ready: */
-  contract: "",
+  contract: "0xdffe28B7E39b4528644d5A65741E68E12De6837C",
+  tradingOpen: false,
   buyUrl: "#buy",
   xUrl: "#",
   discordUrl: "#",

@@ -101,7 +101,27 @@
     const tick = String(c.ticker || c.symbol || "").trim();
     if (tick) return tick.replace(/^\$/, "");
     if (name) return name;
-    return "The Agent";
+    return "AEVON";
+  }
+
+  /* Trading for the project token is closed until SITE.tradingOpen === true. */
+  function tradingClosed() {
+    return cfg().tradingOpen !== true;
+  }
+
+  function isProjectSide(tok) {
+    if (!tok) return false;
+    if (tok.isProject) return true;
+    const proj = projectContract().toLowerCase();
+    return Boolean(proj && tok.address && String(tok.address).toLowerCase() === proj);
+  }
+
+  function projectTradePaused(tin, tout) {
+    return tradingClosed() && Boolean(projectContract()) && (isProjectSide(tin) || isProjectSide(tout));
+  }
+
+  function closedMessage() {
+    return t("swap_trading_closed", "AEVON trading is not open yet. Trading opens in January 2027.");
   }
 
   function projectToken(chain) {
@@ -482,6 +502,17 @@
     const details = el("swap-details");
     if (!tin || !tout) return;
 
+    if (projectTradePaused(tin, tout)) {
+      state.quote = null;
+      state.amountOut = "";
+      if (outInput) outInput.value = "";
+      setText("swap-status", closedMessage());
+      state.status = closedMessage();
+      renderAction();
+      if (details) details.hidden = true;
+      return;
+    }
+
     if (tin.isProject && tin.pending) {
       state.quote = null;
       state.amountOut = "";
@@ -516,8 +547,9 @@
       state.amountOut = "";
       if (outInput) outInput.value = "";
       if (details) details.hidden = true;
-      if (!state.status || state.status === t("swap_no_route", "No route for this pair.") || state.status === t("swap_contract_pending", "Token contract not set yet.")) {
+      if (!state.status || state.status === closedMessage() || state.status === t("swap_no_route", "No route for this pair.") || state.status === t("swap_contract_pending", "Token contract not set yet.")) {
         setText("swap-status", "");
+        state.status = "";
       }
       renderAction();
       return;
@@ -561,7 +593,7 @@
         setText("swap-impact", impact == null ? "—" : impact.toFixed(2) + "%");
         setText("swap-route", quote.path.map(shortAddr).join(" → "));
         if (details) details.hidden = false;
-        if (state.status === t("swap_no_route", "No route for this pair.") || state.status === t("swap_contract_pending", "Token contract not set yet.") || state.status === t("swap_same_token", "Choose two different tokens.")) {
+        if (state.status === closedMessage() || state.status === t("swap_no_route", "No route for this pair.") || state.status === t("swap_contract_pending", "Token contract not set yet.") || state.status === t("swap_same_token", "Choose two different tokens.")) {
           setText("swap-status", "");
           state.status = "";
         }
@@ -637,6 +669,12 @@
     if (state.chainId !== chain.id) {
       btn.textContent = t("swap_switch_network", "Switch network") + " · " + chain.short;
       btn.dataset.mode = "switch";
+      return;
+    }
+    if (projectTradePaused(tin, tout)) {
+      btn.textContent = t("swap_opens_jan", "Trading opens January 2027");
+      btn.dataset.mode = "closed";
+      btn.disabled = true;
       return;
     }
     if (pendingProject) {
@@ -742,6 +780,7 @@
   async function doApproveOnly() {
     const chain = resolveChain();
     const tin = findToken(chain, state.tokenInId);
+    if (projectTradePaused(tin, findToken(chain, state.tokenOutId))) return;
     if (!tin || !state.quote) return;
     state.busy = true;
     renderAction();
@@ -782,6 +821,7 @@
     const tout = findToken(chain, state.tokenOutId);
     if (!tin || !tout || !state.quote || !state.account) return;
     if ((tin.isProject && tin.pending) || (tout.isProject && tout.pending)) return;
+    if (projectTradePaused(tin, tout)) return;
 
     const amountIn = state.quote.amountIn;
     const minOut = (state.quote.amountOut * BigInt(10000 - state.slippageBps)) / 10000n;
@@ -1282,6 +1322,17 @@
     renderTokenButtons();
     renderAction();
     refreshBalances();
+    showClosedNotice();
+  }
+
+  function showClosedNotice() {
+    const chain = resolveChain();
+    const tin = findToken(chain, state.tokenInId);
+    const tout = findToken(chain, state.tokenOutId);
+    if (projectTradePaused(tin, tout)) {
+      setText("swap-status", closedMessage());
+      state.status = closedMessage();
+    }
   }
 
   function applyI18n() {
@@ -1305,6 +1356,7 @@
     renderAction();
     refreshBalances();
     if (state.quote) scheduleQuote();
+    showClosedNotice();
   }
 
   window.addEventListener("site:lang", () => applyI18n());

@@ -457,3 +457,26 @@ html[lang="ko"] .lead{max-width:36rem}
   .swap-sheet-panel{max-height:88vh;padding:1rem .9rem 1.1rem}
   .swap-sheet-item{padding:.55rem .55rem;gap:.65rem}
 }
+
+/* Aevon token details */
+#token-contract{overflow-wrap:anywhere;font-family:var(--mono);font-size:.86rem;letter-spacing:-.01em}
+#token-contract a{border-bottom:1px solid rgba(139,156,255,.35);transition:color .2s,border-color .2s}
+#token-contract a:hover{color:var(--accent2);border-color:var(--accent2)}
+.trading-closed{color:var(--warm)}
+.tokenomics-sec{padding-top:0}
+.omics-grid{display:grid;gap:1rem;grid-template-columns:1fr 1fr;margin-bottom:1rem}
+.omics,.omics-split{position:relative;border-radius:18px;border:1px solid rgba(139,156,255,.22);background:radial-gradient(ellipse 80% 60% at 100% 0%,rgba(139,156,255,.12),transparent 55%),rgba(13,13,20,.82);overflow:hidden;backdrop-filter:blur(8px)}
+.omics{padding:1.3rem 1.4rem 1.4rem}
+.omics-k{margin:0;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.omics-val{margin:.35rem 0 0;font-family:var(--serif);font-size:clamp(2.8rem,6vw,4.4rem);line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.omics-split{padding:1.4rem}
+.omics-rows{margin-top:.6rem}
+.omics-row{display:grid;grid-template-columns:6.5rem 1fr;gap:1rem;padding:1.1rem 0;border-top:1px solid var(--line);align-items:baseline}
+.omics-row>strong{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,2.8rem);line-height:1;color:var(--accent2)}
+.omics-row h3{margin:0;font-size:1.05rem;font-weight:600}
+.omics-row p{margin:.3rem 0 0;color:var(--soft)}
+.omics-addr{font-family:var(--mono);font-size:.78rem;color:var(--mute)!important;overflow-wrap:anywhere}
+.omics-addr span:first-child{letter-spacing:.1em;text-transform:uppercase;font-size:.66rem;margin-right:.4rem}
+@media(max-width:520px){.omics-row{grid-template-columns:1fr;gap:.4rem}.omics{padding:1.1rem}}
+.swap-cta:disabled{cursor:not-allowed}
+#swap-action[data-mode="closed"]{background:transparent;color:var(--warm);border:1px solid rgba(232,213,168,.35);opacity:1}
