@@ -89,6 +89,32 @@
       <a class="scroll" href="#marquee" data-i18n="scroll">Scroll</a>
     </section>
 
+    <!-- LAUNCH COUNTDOWN -->
+    <section class="countdown-sec" id="countdown" aria-labelledby="cd-title">
+      <div class="shell">
+        <div class="countdown reveal" id="countdown-box" data-target="2027-01-07T14:00:00Z">
+          <div class="cd-copy">
+            <p class="cd-kicker"><span class="pulse"></span><span id="cd-title" data-i18n="cd_kicker">Trading opens in</span></p>
+            <p class="cd-date" data-i18n="cd_date">January 7, 2027 · 9:00 AM ET (US Eastern Time)</p>
+            <p class="cd-note" data-i18n="cd_note">$AEVON on BNB Smart Chain. Trading is not open yet.</p>
+          </div>
+          <div class="cd-units" role="timer" aria-live="off">
+            <div class="cd-unit"><strong id="cd-days">--</strong><span data-i18n="cd_days">Days</span></div>
+            <i class="cd-sep" aria-hidden="true"></i>
+            <div class="cd-unit"><strong id="cd-hours">--</strong><span data-i18n="cd_hours">Hours</span></div>
+            <i class="cd-sep" aria-hidden="true"></i>
+            <div class="cd-unit"><strong id="cd-mins">--</strong><span data-i18n="cd_mins">Minutes</span></div>
+            <i class="cd-sep" aria-hidden="true"></i>
+            <div class="cd-unit"><strong id="cd-secs">--</strong><span data-i18n="cd_secs">Seconds</span></div>
+          </div>
+          <div class="cd-ended" id="cd-ended" hidden>
+            <p class="cd-ended-h" data-i18n="cd_ended_h">The countdown has ended.</p>
+            <p class="cd-ended-p" data-i18n="cd_ended_p">Trading opening is due. Trading stays closed until it is opened manually.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- MARQUEE -->
     <div class="marquee" id="marquee" aria-hidden="true">
       <div class="marquee-track">
@@ -319,7 +345,7 @@
         <div class="token-intro reveal">
           <p class="eyebrow" data-i18n="token_eyebrow">The token</p>
           <h2 data-i18n="token_h2" data-i18n-html>Fuel for a mind that keeps <em>running.</em></h2>
-          <p class="sub" data-i18n="token_sub">One issuance. One public surface. Aevon ($AEVON) is deployed on BNB Smart Chain. Trading opens in January 2027 — this page is the first source of truth.</p>
+          <p class="sub" data-i18n="token_sub">One issuance. One public surface. Aevon ($AEVON) is deployed on BNB Smart Chain. Trading opens on January 7, 2027, 9:00 AM ET — this page is the first source of truth.</p>
         </div>
         <div class="token-card reveal">
           <div class="token-card-head">
@@ -332,7 +358,7 @@
             <div><dt data-i18n="token_chain">Chain</dt><dd data-chain>BNB Smart Chain (BSC)</dd></div>
             <div><dt data-i18n="token_supply">Supply</dt><dd data-supply>1,000,000,000</dd></div>
             <div><dt data-i18n="token_contract">Contract</dt><dd id="token-contract"><a href="https://bscscan.com/token/0xdffe28B7E39b4528644d5A65741E68E12De6837C" target="_blank" rel="noopener">0xdffe28B7E39b4528644d5A65741E68E12De6837C</a></dd></div>
-            <div><dt data-i18n="token_trading">Trading</dt><dd class="trading-closed" data-i18n="token_trading_val">Not open yet · Opens January 2027</dd></div>
+            <div><dt data-i18n="token_trading">Trading</dt><dd class="trading-closed" data-i18n="token_trading_val">Not open yet · Opens January 7, 2027, 9:00 AM ET</dd></div>
           </dl>
           <button class="btn btn-line copy-wide" id="copy-contract" type="button" data-i18n="copy_contract">Copy contract</button>
         </div>
@@ -378,14 +404,14 @@
         <ol class="steps">
           <li class="reveal"><span>01</span><h3 data-i18n="buy_1_h">Wallet</h3><p data-i18n="buy_1_p">Install a wallet that supports BNB Smart Chain (BSC). Keep the seed offline.</p></li>
           <li class="reveal"><span>02</span><h3 data-i18n="buy_2_h">Gas</h3><p data-i18n="buy_2_p">Fund it with BNB for the swap and network fees.</p></li>
-          <li class="reveal"><span>03</span><h3 data-i18n="buy_3_h">Swap</h3><p data-i18n="buy_3_p">The AEVON contract is published below. Trading is not open yet — it opens in January 2027.</p></li>
+          <li class="reveal"><span>03</span><h3 data-i18n="buy_3_h">Swap</h3><p data-i18n="buy_3_p">The AEVON contract is published below. Trading is not open yet — it opens on January 7, 2027, 9:00 AM ET.</p></li>
         </ol>
 
         <div class="swap-desk reveal" id="swap-root">
           <div class="swap-desk-head">
             <div>
               <p class="token-kicker" id="swap-title">Swap desk</p>
-              <p class="swap-lead" id="swap-sub">Trade AEVON on-chain through your wallet. Trading is not open yet — it opens in January 2027.</p>
+              <p class="swap-lead" id="swap-sub">Trade AEVON on-chain through your wallet. Trading is not open yet — it opens on January 7, 2027, 9:00 AM ET.</p>
             </div>
             <div class="swap-desk-meta">
               <span class="swap-pill" id="swap-network-note" title="BNB Smart Chain"><span class="swap-pill-logo" data-chain-logo aria-hidden="true"></span><span data-chain-name>BSC</span></span>
@@ -476,7 +502,7 @@
           <h2 data-i18n="roadmap_h2" data-i18n-html>Proof <em>before</em> myth.</h2>
         </header>
         <ol class="phases">
-          <li class="reveal"><span data-i18n="phase_1_span">Phase 01 — Genesis</span><h3 data-i18n="phase_1_h">Launch &amp; go live</h3><p data-i18n="phase_1_p">The Aevon contract is live on BNB Smart Chain. Trading opens in January 2027.</p></li>
+          <li class="reveal"><span data-i18n="phase_1_span">Phase 01 — Genesis</span><h3 data-i18n="phase_1_h">Launch &amp; go live</h3><p data-i18n="phase_1_p">The Aevon contract is live on BNB Smart Chain. Trading opens on January 7, 2027, 9:00 AM ET.</p></li>
           <li class="reveal"><span data-i18n="phase_2_span">Phase 02 — Voice</span><h3 data-i18n="phase_2_h">Dispatches at cadence</h3><p data-i18n="phase_2_p">Regular notes and visible loop activity — a clearer window into how it thinks.</p></li>
           <li class="reveal"><span data-i18n="phase_3_span">Phase 03 — Memory</span><h3 data-i18n="phase_3_h">History you can audit</h3><p data-i18n="phase_3_p">A durable archive of actions and rationale, not only a chart.</p></li>
           <li class="reveal"><span data-i18n="phase_4_span">Phase 04 — Autonomy</span><h3 data-i18n="phase_4_h">Guided goals</h3><p data-i18n="phase_4_p">Community signals set direction. The agent executes within published constraints.</p></li>
@@ -494,7 +520,7 @@
         <div class="faq reveal">
           <details open>
             <summary data-i18n="faq_1_q">Is the token live?</summary>
-            <p data-i18n="faq_1_a">The Aevon contract is deployed on BNB Smart Chain, but trading is not open yet. Trading opens in January 2027.</p>
+            <p data-i18n="faq_1_a">The Aevon contract is deployed on BNB Smart Chain, but trading is not open yet. Trading opens on January 7, 2027, 9:00 AM ET.</p>
           </details>
           <details>
             <summary data-i18n="faq_2_q">What is the official contract?</summary>

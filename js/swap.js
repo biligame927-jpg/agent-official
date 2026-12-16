@@ -121,7 +121,7 @@
   }
 
   function closedMessage() {
-    return t("swap_trading_closed", "AEVON trading is not open yet. Trading opens in January 2027.");
+    return t("swap_trading_closed", "AEVON trading is not open yet. Trading opens on January 7, 2027, 9:00 AM ET.");
   }
 
   function projectToken(chain) {
@@ -672,7 +672,7 @@
       return;
     }
     if (projectTradePaused(tin, tout)) {
-      btn.textContent = t("swap_opens_jan", "Trading opens January 2027");
+      btn.textContent = t("swap_opens_jan", "Trading opens January 7, 2027, 9:00 AM ET");
       btn.dataset.mode = "closed";
       btn.disabled = true;
       return;

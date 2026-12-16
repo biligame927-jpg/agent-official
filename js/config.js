@@ -1,6 +1,6 @@
 /* Aevon — official token details (BSC).
    Swap: SITE.contract is the AEVON contract. tradingOpen stays false until
-   trading opens (January 2027); the swap desk then shows the launch notice
+   trading opens (January 7, 2027, 9:00 AM ET); the swap desk then shows the launch notice
    instead of quotes. */
 window.SITE = {
   name: "Aevon",

@@ -123,6 +123,45 @@
     });
   }
 
+  /* Launch countdown — target 2027-01-07 14:00 UTC = 9:00 AM US Eastern (EST) = 22:00 Beijing. Display only; never changes trading state. */
+  (function launchCountdown() {
+    const box = document.getElementById("countdown-box");
+    if (!box) return;
+    const TARGET = Date.parse(box.dataset.target || "2027-01-07T14:00:00Z");
+    const ids = { d: "cd-days", h: "cd-hours", m: "cd-mins", s: "cd-secs" };
+    const units = box.querySelector(".cd-units");
+    const ended = document.getElementById("cd-ended");
+    const pad = (n) => String(n).padStart(2, "0");
+    let timer = null;
+    function tick() {
+      const left = TARGET - Date.now();
+      if (!(left > 0)) {
+        box.classList.add("is-ended");
+        if (units) units.hidden = true;
+        if (ended) ended.hidden = false;
+        if (timer) { clearInterval(timer); timer = null; }
+        return;
+      }
+      const total = Math.floor(left / 1000);
+      const vals = {
+        d: Math.floor(total / 86400),
+        h: Math.floor((total % 86400) / 3600),
+        m: Math.floor((total % 3600) / 60),
+        s: total % 60,
+      };
+      Object.keys(ids).forEach((k) => {
+        const el = document.getElementById(ids[k]);
+        const v = k === "d" ? String(vals[k]).padStart(2, "0") : pad(vals[k]);
+        if (el && el.textContent !== v) el.textContent = v;
+      });
+    }
+    tick();
+    if (!box.classList.contains("is-ended")) timer = setInterval(tick, 1000);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") tick();
+    });
+  })();
+
   applyConfigPlaceholders();
   applyLinks();
   applyCommunitySoon();
